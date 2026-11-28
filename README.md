@@ -1,18 +1,15 @@
 # Garcia Systems
 
-**Turning Business Problems Into Products, Systems, and Intelligent Workflows**
+**From software engineering to AI engineering**
 
-Garcia Systems is a Laravel application presenting a business-first Solutions Engineering and systems consulting practice, its specialized assessment tools, and applied Opportunity Atlas case studies.
+Garcia Systems is David Garcia's personal site, built with Laravel. It documents a move from back-end software engineering into AI engineering: study notes and articles, weekly tech news videos, and the projects built along the way. It is not a consulting firm.
 
-## Current Phase
+## What the site includes
 
-Phase 1 focuses on public positioning and content foundations:
-
-- Published article and video previews.
-- AI readiness assessment intake and scoring.
-- Contact inquiry capture.
-- Opportunity atlas sample content.
-- Service and tool landing pages.
+- Homepage with a 3D learning-path hero and a "Where I am now" list (edit `where_i_am_now` in `config/garcia.php`; it also drives the About page and the hero's "You are here" marker).
+- Articles (study notes) and videos (weekly tech news recaps), managed in the admin area.
+- About and Contact pages.
+- Earlier consulting-era features that are hidden behind feature flags and off by default: the AI Readiness Assessment (`FEATURE_AI_ASSESSMENT`) and the Opportunity Atlas (`FEATURE_OPPORTUNITY_ATLAS`). The old `/services` and `/tools` URLs redirect to the homepage.
 
 ## Local Development
 
@@ -122,9 +119,9 @@ Run tests through Sail so PHPUnit uses the containerized PHP environment.
 ./vendor/bin/sail artisan test --coverage-clover=coverage.xml
 ```
 
-## Product Direction
+## Site Direction
 
-Garcia Systems starts with the business question and operating reality, then evaluates existing capabilities, economics, feasibility, and solution options. Recommendations may include using or configuring an existing system, buying a product, integrating systems, building narrowly, deferring work, or doing nothing. AI remains one useful technology within that broader Solutions Engineering toolkit.
+The site is a personal record, not a sales site. Content follows what is being studied and built: machine learning, PyTorch, AI agents, and the weekly AI and software news (The Batch, Laravel News) recapped on the YouTube channel, @GarciaSystems.
 
 ## Database Seeding
 

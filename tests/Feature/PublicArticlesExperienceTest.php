@@ -91,7 +91,7 @@ class PublicArticlesExperienceTest extends TestCase
             ->assertSee('https://example.com/main.jpg', false)
             ->assertSee('Strategy')
             ->assertSee($article->published_at->format('F j, Y'))
-            ->assertSee('By Garcia Systems')
+            ->assertSee('By David Garcia')
             ->assertSee('min read')
             ->assertSee('Need help implementing ideas like these?')
             ->assertSee('Related Strategy One')

@@ -64,9 +64,7 @@ class PageController extends Controller
         return view('pages.about');
     }
 
-    public function services() { return view('pages.services'); }
     public function videos() { return view('pages.videos', ['videos' => Video::published()->latest()->get()]); }
-    public function tools() { return view('pages.tools'); }
 
     public function atlas(Request $request)
     {
@@ -175,7 +173,6 @@ class PageController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255'],
             'company' => ['nullable', 'string', 'max:150'],
-            'service_interest' => ['nullable', 'string', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
             'website' => ['nullable', 'string'],
         ]);

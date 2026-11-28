@@ -38,16 +38,13 @@ class HomepageSystemsMapTest extends TestCase
             ->assertSee('Explore the Opportunity Atlas');
     }
 
-    public function test_homepage_handles_an_empty_atlas_and_keeps_services_available(): void
+    public function test_homepage_handles_an_empty_atlas(): void
     {
         config(['garcia.features.opportunity_atlas' => true]);
 
         $this->get('/')
             ->assertOk()
             ->assertSee('Opportunity paths are being mapped.')
-            ->assertSee('Product Discovery')
-            ->assertSee('Solutions Engineering')
-            ->assertSee('Workflow Modernization')
             ->assertSee('data-reveal', false)
             ->assertSee('Explore the Opportunity Atlas');
     }

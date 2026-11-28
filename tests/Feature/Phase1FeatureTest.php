@@ -38,12 +38,12 @@ class Phase1FeatureTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Business-first systems consulting')
-            ->assertSee('Helping Organizations Adopt, Integrate, and Improve Software')
-            ->assertSee('Garcia Systems bridges the gap between business needs and technology by evaluating software solutions, integrating existing systems, and applying automation and AI where they create measurable value.')
-            ->assertSee('Software Integration')
-            ->assertSee('Solutions Engineering')
-            ->assertSee('AI and Workflow Automation');
+            ->assertSee('From software engineering to AI engineering')
+            ->assertSee('Documenting my', false)
+            ->assertSee("AI is changing what engineers do, so I'm learning to build with it, and sharing the journey here: what I study, what I build, and the news I follow each week.", false)
+            ->assertSee('Weekly tech news')
+            ->assertSee('Study notes')
+            ->assertSee('Projects');
     }
 
 
@@ -52,67 +52,29 @@ class Phase1FeatureTest extends TestCase
     {
         $this->get('/about')
             ->assertOk()
-            ->assertSee('backend development, enterprise integrations, e-commerce systems, and workflow automation')
-            ->assertSee('Successful technology projects are not simply about building new features. They are about understanding organizational needs, evaluating existing solutions, and making technology work within real business environments.')
-            ->assertSee('Workflow &amp; Systems Analysis', false)
-            ->assertSee('Business / Technology Translation')
-            ->assertSee('Applied Technology, Automation &amp; AI', false);
-    }
-
-    public function test_tools_page_returns_successfully(): void
-    {
-        $this->get('/tools')
-            ->assertOk()
-            ->assertSee('Tools');
-    }
-
-    public function test_services_page_returns_successfully(): void
-    {
-        $this->get('/services')
-            ->assertOk()
-            ->assertSee('Services');
-    }
-
-    public function test_services_page_renders_expanded_service_offerings_and_conversion_paths(): void
-    {
-        $this->get('/services')
-            ->assertOk()
-            ->assertSee('Product Discovery')
-            ->assertSee('Solutions Engineering')
-            ->assertSee('Workflow Modernization')
-            ->assertSee('Technical Liaison Services')
-            ->assertSee('AI Opportunity Assessment')
-            ->assertSee('Product Execution Support')
-            ->assertSee('Overview')
-            ->assertSee('Business problems addressed')
-            ->assertSee('Expected outcomes')
-            ->assertSee('Deliverables')
-            ->assertSee('Ideal clients')
-            ->assertSee('Example engagements')
-            ->assertSee('How Garcia Systems Works')
-            ->assertSee('Discover')
-            ->assertSee('Analyze')
-            ->assertSee('Validate')
-            ->assertSee('Measure')
-            ->assertSee('Iterate')
-            ->assertSee('Best fit')
-            ->assertSee('Not best fit')
+            ->assertSee('Garcia Systems is where I share my interest in software engineering.')
+            ->assertSee("I've spent more than ten years building back-end systems in PHP and SQL, much of it for warehouse and logistics operations.", false)
+            ->assertSee('Documenting the transition:')
+            ->assertSee('A record of the work:')
             ->assertSee('href="'.route('contact').'"', false);
     }
 
-    public function test_homepage_renders_service_cta_blocks(): void
+    public function test_tools_url_permanently_redirects_to_the_homepage(): void
+    {
+        $this->get('/tools')
+            ->assertStatus(301)
+            ->assertRedirect('/');
+    }
+
+    public function test_homepage_keeps_featured_content_and_drops_service_blocks(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Services summary')
-            ->assertSee('Product Discovery')
-            ->assertSee('Workflow Modernization')
-            ->assertSee('AI Opportunity Assessment')
-            ->assertSee('Solutions Engineering')
-            ->assertSee('Technical Liaison Services')
-            ->assertSee('Product Execution Support')
-            ->assertSee('Latest Thinking')
-            ->assertSee('Featured videos');
+            ->assertDontSee('Services summary')
+            ->assertDontSee('Technical Liaison Services')
+            ->assertDontSee('Product Execution Support')
+            ->assertSee('Latest articles')
+            ->assertSee('Latest videos');
     }
 
     public function test_articles_index_returns_successfully_and_displays_sample_articles(): void
@@ -420,7 +382,6 @@ class Phase1FeatureTest extends TestCase
             'name' => 'Avery Garcia',
             'email' => 'avery@example.com',
             'company' => 'Garcia Demo Co',
-            'service_interest' => 'Workflow automation MVP',
             'message' => 'We want to reduce manual intake and status chasing.',
             'cf-turnstile-response' => 'test-token',
         ];

@@ -10,25 +10,22 @@
 
 @php
     $siteName = 'Garcia Systems';
-    $defaultDescription = 'Garcia Systems helps organizations evaluate, adopt, integrate, and improve software through solutions engineering, workflow automation, and practical AI.';
+    $defaultDescription = 'Garcia Systems is David Garcia\'s personal site documenting a move from software engineering into AI engineering: study notes, projects, and weekly tech news.';
     $resolvedTitle = $pageTitle ?? $title ?? $siteName;
     $metaTitle = $resolvedTitle === $siteName ? $siteName : $resolvedTitle.' | '.$siteName;
     $metaDescription = str($pageDescription ?? $defaultDescription)->squish()->limit(160, '')->toString();
     $metaImage = $pageImage ?: asset('images/garcia-systems-og.png');
     $metaUrl = $canonicalUrl ?: url()->current();
     $jsonLd = collect([
-        [
-            '@context' => 'https://schema.org',
-            '@type' => 'Organization',
-            'name' => $siteName,
-            'url' => url('/'),
-            'description' => $defaultDescription,
-        ],
+        ['@context' => 'https://schema.org'] + \App\Support\SiteAuthor::schema(),
         [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
+            '@id' => url('/').'#website',
             'name' => $siteName,
             'url' => url('/'),
+            'description' => $defaultDescription,
+            'author' => \App\Support\SiteAuthor::schemaReference(),
         ],
     ])->merge(is_array($structuredData) && array_is_list($structuredData) ? $structuredData : [$structuredData])->filter()->values();
 @endphp

@@ -16,18 +16,19 @@ class PublicNavigationExperienceTest extends TestCase
 
         config(['garcia.features.opportunity_atlas' => true]);
 
-        $this->get('/services')
+        $this->get('/about')
             ->assertOk()
             ->assertSee('aria-label="Primary navigation"', false)
             ->assertSee('Home')
             ->assertSee('About')
-            ->assertSee('Services')
+            ->assertDontSee('Services')
             ->assertSee('Atlas')
             ->assertSee('Assessment')
             ->assertSee('Articles')
             ->assertSee('Videos')
             ->assertSee('Contact')
-            ->assertSee('href="'.route('services').'"', false)
+            ->assertSee('href="'.route('about').'"', false)
+            ->assertDontSee('/services', false)
             ->assertSee('aria-current="page"', false)
             ->assertSee('text-cyan-200 after:absolute', false)
             ->assertDontSee('href="'.route('admin.index').'"', false);
@@ -63,23 +64,26 @@ class PublicNavigationExperienceTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Garcia Systems')
-            ->assertSee('Technology consulting for organizations choosing software, connecting existing systems, and improving workflows.')
+            ->assertSee("Garcia Systems: a software engineer's move into AI, documented.", false)
             ->assertSee('Footer navigation')
-            ->assertSee('Footer services navigation')
-            ->assertSee('Consulting services')
+            ->assertDontSee('Footer services navigation')
+            ->assertDontSee('Consulting services')
+            ->assertDontSee('/services', false)
             ->assertSee('Opportunity Atlas')
             ->assertSee('AI Readiness Assessment')
             ->assertSee('Articles')
             ->assertSee('Contact')
-            ->assertSee('Newsletter')
-            ->assertSee('https://www.linkedin.com/company/garcia-systems-lcc', false)
-            ->assertSee('Garcia Systems on LinkedIn')
+            ->assertDontSee('Newsletter')
+            ->assertDontSee('Field notes on Solutions Engineering')
+            ->assertSee('https://www.linkedin.com/in/netdavid/', false)
+            ->assertDontSee('linkedin.com/company', false)
+            ->assertSee('LinkedIn')
             ->assertSee('https://www.youtube.com/@GarciaSystems', false)
-            ->assertSee('Garcia Systems on YouTube')
+            ->assertSee('YouTube')
             ->assertSee('https://substack.com/@garciasystems', false)
-            ->assertSee('Garcia Systems on Substack')
+            ->assertSee('Substack')
             ->assertSee('https://github.com/Garcia-Systems', false)
-            ->assertSee('Garcia Systems on GitHub')
+            ->assertSee('GitHub')
             ->assertSee('target="_blank"', false)
             ->assertSee('rel="noopener noreferrer"', false)
             ->assertDontSee('href="#"', false)
@@ -90,8 +94,16 @@ class PublicNavigationExperienceTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Helping Organizations Adopt, Integrate, and Improve Software')
-            ->assertSee('Start a conversation')
-            ->assertSee('Explore services');
+            ->assertSee('From software engineering to AI engineering')
+            ->assertSee('Read the articles')
+            ->assertSee('Watch the videos')
+            ->assertDontSee('Explore services');
+    }
+
+    public function test_services_url_permanently_redirects_to_the_homepage(): void
+    {
+        $this->get('/services')
+            ->assertStatus(301)
+            ->assertRedirect('/');
     }
 }

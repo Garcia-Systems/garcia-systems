@@ -35,11 +35,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 });
 Route::get('/', [PageController::class,'home'])->name('home');
 Route::get('/about', [PageController::class,'about'])->name('about');
-Route::get('/services', [PageController::class,'services'])->name('services');
+Route::permanentRedirect('/services', '/');
 Route::get('/articles', [ArticleController::class,'index'])->name('articles.index');
 Route::get('/articles/{article:slug}', [ArticleController::class,'show'])->name('articles.show');
 Route::get('/videos', [PageController::class,'videos'])->name('videos');
-Route::get('/tools', [PageController::class,'tools'])->name('tools');
+Route::permanentRedirect('/tools', '/');
 Route::get('/opportunity-atlas', [PageController::class,'atlas'])->name('atlas');
 Route::get('/opportunity-atlas/industries/{industry:slug}', [AtlasDetailController::class, 'industry'])->name('atlas.industries.show');
 Route::get('/opportunity-atlas/company-types/{companyType:slug}', [AtlasDetailController::class, 'companyType'])->name('atlas.company-types.show');

@@ -8,8 +8,8 @@
         'image' => $article->preview_image_url,
         'datePublished' => optional($article->published_at)->toAtomString(),
         'dateModified' => $article->updated_at->toAtomString(),
-        'author' => ['@type' => 'Organization', 'name' => $article->author_name],
-        'publisher' => ['@type' => 'Organization', 'name' => 'Garcia Systems'],
+        'author' => \App\Support\SiteAuthor::schema(),
+        'publisher' => \App\Support\SiteAuthor::schema(),
         'mainEntityOfPage' => route('articles.show', $article),
     ];
 @endphp
