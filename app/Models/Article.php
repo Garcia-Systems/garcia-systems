@@ -62,7 +62,7 @@ class Article extends Model
 
     public function getAuthorNameAttribute(): string
     {
-        return 'Garcia Systems';
+        return \App\Support\SiteAuthor::name();
     }
 
     public function category()

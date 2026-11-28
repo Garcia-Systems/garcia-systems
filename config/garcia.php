@@ -9,6 +9,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Site author
+    |--------------------------------------------------------------------------
+    |
+    | Used for the article byline and the schema.org Person in the JSON-LD
+    | (site-wide, and as each article's author and publisher).
+    |
+    */
+    'author' => [
+        'name' => 'David Garcia',
+        'job_title' => 'Software engineer moving into AI engineering',
+        'same_as' => [
+            'https://www.youtube.com/@GarciaSystems',
+            'https://substack.com/@garciasystems',
+            'https://github.com/Garcia-Systems',
+            'https://www.linkedin.com/in/netdavid/',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | "Where I am now"
     |--------------------------------------------------------------------------
     |
