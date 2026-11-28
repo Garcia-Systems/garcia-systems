@@ -45,7 +45,10 @@ body {
 
 @layer components {
     .gs-shell { width: min(100% - 2rem, 72rem); margin-inline: auto; }
-    .gs-section { padding-block: clamp(4.5rem, 9vw, 8rem); }
+    /* Stacked sections add their paddings together, so keep this in step with the
+       featured sections (py-14 md:py-20): 7rem between sections on mobile, 10rem from 768px. */
+    .gs-section { padding-block: 3.5rem; }
+    @media (min-width: 768px) { .gs-section { padding-block: 5rem; } }
     .gs-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .23em; text-transform: uppercase; color: var(--gs-cyan); }
     .gs-gradient-text { color: transparent; background: linear-gradient(100deg, #f7fbff 5%, var(--gs-cyan) 52%, #79aaff); background-clip: text; }
     .gs-panel {
