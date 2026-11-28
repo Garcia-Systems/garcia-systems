@@ -73,8 +73,8 @@ class Phase1FeatureTest extends TestCase
             ->assertDontSee('Services summary')
             ->assertDontSee('Technical Liaison Services')
             ->assertDontSee('Product Execution Support')
-            ->assertSee('Latest Thinking')
-            ->assertSee('Featured videos');
+            ->assertSee('Latest articles')
+            ->assertSee('Latest videos');
     }
 
     public function test_articles_index_returns_successfully_and_displays_sample_articles(): void
@@ -382,7 +382,6 @@ class Phase1FeatureTest extends TestCase
             'name' => 'Avery Garcia',
             'email' => 'avery@example.com',
             'company' => 'Garcia Demo Co',
-            'service_interest' => 'Workflow automation MVP',
             'message' => 'We want to reduce manual intake and status chasing.',
             'cf-turnstile-response' => 'test-token',
         ];

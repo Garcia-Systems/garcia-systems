@@ -1,7 +1,7 @@
 <x-layouts.app title="Contact" page-description="Get in touch with David Garcia about software engineering, AI engineering, or anything on Garcia Systems.">
     <section class="mx-auto max-w-3xl px-6 py-16">
         <h1 class="text-4xl font-bold">Contact</h1>
-        <p class="mt-4 text-slate-300">Tell us what workflow, system, or operational bottleneck you want to improve.</p>
+        <p class="mt-4 text-slate-300">If you're on a similar path into AI, have a question about one of the articles or videos, or are hiring for an AI engineering role, I'd be glad to hear from you. Messages come straight to me.</p>
 
         @if(session('status'))
             <div class="mt-6 rounded border border-emerald-400/40 bg-emerald-500/20 p-4 text-emerald-100" role="status">
@@ -36,16 +36,12 @@
                 <input class="rounded bg-white/10 p-3 @error('email') ring-2 ring-rose-400 @enderror" name="email" type="email" placeholder="Email" value="{{ old('email') }}" required>
                 @error('email')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
             </label>
-            <label class="grid gap-2">Company
+            <label class="grid gap-2">Company (optional)
                 <input class="rounded bg-white/10 p-3 @error('company') ring-2 ring-rose-400 @enderror" name="company" placeholder="Company" value="{{ old('company') }}">
                 @error('company')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
             </label>
-            <label class="grid gap-2">Service interest
-                <input class="rounded bg-white/10 p-3 @error('service_interest') ring-2 ring-rose-400 @enderror" name="service_interest" placeholder="Service interest" value="{{ old('service_interest') }}">
-                @error('service_interest')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
-            </label>
             <label class="grid gap-2">Message
-                <textarea class="rounded bg-white/10 p-3 @error('message') ring-2 ring-rose-400 @enderror" name="message" rows="6" placeholder="What are you trying to improve?" required>{{ old('message') }}</textarea>
+                <textarea class="rounded bg-white/10 p-3 @error('message') ring-2 ring-rose-400 @enderror" name="message" rows="6" placeholder="What would you like to talk about?" required>{{ old('message') }}</textarea>
                 @error('message')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
             </label>
             @if(config('services.turnstile.site_key'))

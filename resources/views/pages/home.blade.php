@@ -1,13 +1,16 @@
 <x-layouts.app title="Garcia Systems">
     <section class="gs-shell gs-section relative pt-16 md:pt-24">
-        <div class="max-w-4xl">
-            <p class="gs-eyebrow">From software engineering to AI engineering</p>
-            <h1 class="mt-5 text-4xl font-bold leading-[1.04] tracking-[-0.045em] text-slate-50 sm:text-5xl md:text-6xl xl:text-7xl">Documenting my <span class="gs-gradient-text">move into AI</span></h1>
-            <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">I'm David Garcia, a software engineer with more than ten years of back-end experience. AI is changing what engineers do, so I'm learning to build with it, and sharing the journey here: what I study, what I build, and the news I follow each week.</p>
-            <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <x-glow-button :href="route('articles.index')">Read the articles <span aria-hidden="true">→</span></x-glow-button>
-                <x-glow-button :href="route('videos')" variant="secondary">Watch the videos</x-glow-button>
+        <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+            <div>
+                <p class="gs-eyebrow">From software engineering to AI engineering</p>
+                <h1 class="mt-5 text-4xl font-bold leading-[1.04] tracking-[-0.045em] text-slate-50 sm:text-5xl md:text-6xl xl:text-7xl">Documenting my <span class="gs-gradient-text">move into AI</span></h1>
+                <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">I'm David Garcia, a software engineer with more than ten years of back-end experience. AI is changing what engineers do, so I'm learning to build with it, and sharing the journey here: what I study, what I build, and the news I follow each week.</p>
+                <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <x-glow-button :href="route('articles.index')">Read the articles <span aria-hidden="true">→</span></x-glow-button>
+                    <x-glow-button :href="route('videos')" variant="secondary">Watch the videos</x-glow-button>
+                </div>
             </div>
+            <x-journey-visual />
         </div>
     </section>
 
@@ -47,14 +50,14 @@
         </section>
     @endif
 
-    @foreach([['Latest Thinking','Featured articles','Practical writing on workflow clarity, systems, solution choices, and applied technology.','articles'], ['Featured videos','Short explainers for operational and automation decisions.',null,'videos']] as [$eyebrow,$heading,$description,$type])
+    @foreach([['Study notes','Latest articles','Notes on machine learning and AI, written as I work through the books, courses, and projects.','articles'], ['Weekly tech news','Latest videos','Short recaps of the AI and software news I follow each week, including The Batch and Laravel News.','videos']] as [$eyebrow,$heading,$description,$type])
         <section class="gs-shell py-14 md:py-20">
             <x-section-heading :eyebrow="$eyebrow" :title="$heading" :description="$description" />
             <div class="mt-8 grid gap-5 md:grid-cols-3">
                 @if($type === 'articles')
-                    @forelse($articles as $article)<x-feature-card :title="$article->title" :description="$article->excerpt" :href="route('articles.show',$article)" linkText="Read" />@empty<x-card><h3 class="text-xl font-semibold">Articles are coming soon.</h3><p class="mt-2 text-slate-300">Check back for practical notes on systems, workflows, and AI opportunity assessment.</p></x-card>@endforelse
+                    @forelse($articles as $article)<x-feature-card :title="$article->title" :description="$article->excerpt" :href="route('articles.show',$article)" linkText="Read" />@empty<x-card><h3 class="text-xl font-semibold">No articles yet.</h3><p class="mt-2 text-slate-300">Study notes will appear here as I write them.</p></x-card>@endforelse
                 @else
-                    @forelse($videos as $video)<x-card><p class="gs-eyebrow">Video</p><h3 class="mt-3 text-xl font-semibold">{{ $video->title }}</h3><p class="mt-2 text-slate-300">{{ $video->description }}</p><a class="gs-link gs-focus mt-5 inline-block rounded-sm" href="{{ $video->url }}">Watch <span aria-hidden="true">→</span></a></x-card>@empty<x-card><h3 class="text-xl font-semibold">Video library is coming soon.</h3><p class="mt-2 text-slate-300">Expect concise walkthroughs focused on decision-making, workflows, and practical AI use cases.</p></x-card>@endforelse
+                    @forelse($videos as $video)<x-card><p class="gs-eyebrow">Video</p><h3 class="mt-3 text-xl font-semibold">{{ $video->title }}</h3><p class="mt-2 text-slate-300">{{ $video->description }}</p><a class="gs-link gs-focus mt-5 inline-block rounded-sm" href="{{ $video->url }}">Watch <span aria-hidden="true">→</span></a></x-card>@empty<x-card><h3 class="text-xl font-semibold">No videos yet.</h3><p class="mt-2 text-slate-300">Weekly recaps will appear here as I publish them.</p></x-card>@endforelse
                 @endif
             </div>
         </section>

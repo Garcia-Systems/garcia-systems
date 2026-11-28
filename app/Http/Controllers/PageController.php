@@ -174,7 +174,6 @@ class PageController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255'],
             'company' => ['nullable', 'string', 'max:150'],
-            'service_interest' => ['nullable', 'string', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
             'website' => ['nullable', 'string'],
         ]);

@@ -24,7 +24,6 @@
                                 <tr><td style="padding:10px 0;color:#64748b;width:38%;vertical-align:top;">Name</td><td style="padding:10px 0;font-weight:700;">{{ $submission->name }}</td></tr>
                                 <tr><td style="padding:10px 0;color:#64748b;vertical-align:top;">Email</td><td style="padding:10px 0;"><a href="mailto:{{ $submission->email }}" style="color:#2563eb;">{{ $submission->email }}</a></td></tr>
                                 <tr><td style="padding:10px 0;color:#64748b;vertical-align:top;">Company</td><td style="padding:10px 0;">{{ $submission->company ?: 'Not provided' }}</td></tr>
-                                <tr><td style="padding:10px 0;color:#64748b;vertical-align:top;">Service interest</td><td style="padding:10px 0;">{{ $submission->service_interest ?: 'Not provided' }}</td></tr>
                                 <tr><td style="padding:10px 0;color:#64748b;vertical-align:top;">Submitted</td><td style="padding:10px 0;">{{ optional($submission->created_at)->format('M j, Y g:i A T') }}</td></tr>
                                 <tr><td style="padding:10px 0;color:#64748b;vertical-align:top;">Lead ID</td><td style="padding:10px 0;">{{ $lead->id }}</td></tr>
                             </table>

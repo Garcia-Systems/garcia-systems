@@ -1,15 +1,15 @@
 <x-layouts.app title="Articles">
     <section class="mx-auto max-w-6xl px-6 py-16">
         <div class="max-w-3xl">
-            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Insights</p>
+            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Study notes</p>
             <h1 class="mt-3 text-4xl font-bold tracking-tight md:text-5xl">Articles</h1>
-            <p class="mt-5 text-lg text-slate-300">Practical thinking on business questions, workflow and systems analysis, solution options, automation, and applied AI.</p>
+            <p class="mt-5 text-lg text-slate-300">Notes on what I'm studying and building as I move from back-end development into AI engineering: machine learning, PyTorch, AI agents, and the projects along the way.</p>
         </div>
 
         <form method="get" action="{{ route('articles.index') }}" class="mt-10 grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-5 md:grid-cols-[1fr_220px_auto]">
             <label class="grid gap-2 text-sm font-medium text-slate-200">
                 Search articles
-                <input class="rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-cyan-300 focus:outline-none" name="q" value="{{ $search }}" placeholder="automation, reporting, workflow...">
+                <input class="rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-cyan-300 focus:outline-none" name="q" value="{{ $search }}" placeholder="PyTorch, scikit-learn, agents...">
             </label>
             <label class="grid gap-2 text-sm font-medium text-slate-200">
                 Category

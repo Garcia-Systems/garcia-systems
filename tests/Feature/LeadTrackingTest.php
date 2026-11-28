@@ -78,7 +78,6 @@ class LeadTrackingTest extends TestCase
             'name' => 'Notify Lead',
             'email' => 'notify@example.com',
             'company' => 'Notify Co',
-            'service_interest' => 'Workflow automation',
             'message' => 'Please follow up.',
             'cf-turnstile-response' => 'test-token',
         ])->assertSessionHas('status');
@@ -163,7 +162,7 @@ class LeadTrackingTest extends TestCase
         $this->assertStringNotContainsString('private-notifications@example.test', data_get($visitorMail->replyTo, '0.1', ''));
         $this->assertStringNotContainsString('private-notifications@example.test', $visitorHtml);
         $this->assertStringContainsString('Notify Co', $visitorHtml);
-        $this->assertStringContainsString('Workflow automation', $visitorHtml);
+        $this->assertStringNotContainsString('Service interest', $visitorHtml);
         $this->assertStringContainsString('Please follow up.', $visitorHtml);
         $this->assertStringNotContainsString('Lead ID', $visitorHtml);
         $this->assertStringNotContainsString($adminUrl, $visitorHtml);
