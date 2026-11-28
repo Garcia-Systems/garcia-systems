@@ -10,7 +10,7 @@
 
 @php
     $siteName = 'Garcia Systems';
-    $defaultDescription = 'Garcia Systems helps organizations evaluate, adopt, integrate, and improve software through solutions engineering, workflow automation, and practical AI.';
+    $defaultDescription = 'Garcia Systems is David Garcia\'s personal site documenting a move from software engineering into AI engineering: study notes, projects, and weekly tech news.';
     $resolvedTitle = $pageTitle ?? $title ?? $siteName;
     $metaTitle = $resolvedTitle === $siteName ? $siteName : $resolvedTitle.' | '.$siteName;
     $metaDescription = str($pageDescription ?? $defaultDescription)->squish()->limit(160, '')->toString();

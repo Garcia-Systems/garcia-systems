@@ -64,7 +64,6 @@ class PageController extends Controller
         return view('pages.about');
     }
 
-    public function services() { return view('pages.services'); }
     public function videos() { return view('pages.videos', ['videos' => Video::published()->latest()->get()]); }
     public function tools() { return view('pages.tools'); }
 

@@ -119,7 +119,7 @@ class GarciaContentCommandsTest extends TestCase
         $article = Article::published()->firstOrFail();
         $assessment = Assessment::create(['score' => 40]);
 
-        foreach (['/', '/services', '/tools', route('articles.show', $article)] as $url) {
+        foreach (['/', '/tools', route('articles.show', $article)] as $url) {
             $this->get($url)->assertOk()->assertDontSee('ai-readiness-assessment', false);
         }
 

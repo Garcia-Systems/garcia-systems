@@ -1,60 +1,28 @@
 <x-layouts.app title="Garcia Systems">
-    @php
-        $process = [
-            ['Discover','Frame the business problem, stakeholders, and workflow context.'],
-            ['Analyze','Evaluate operating friction, existing capabilities, feasibility, and value.'],
-            ['Design','Compare using, buying, configuring, integrating, building, or deferring.'],
-            ['Execute','Move from decision to roadmap, launch, measurement, and iteration.'],
-        ];
-        $services = [
-            ['Product Discovery','Turn unclear product ideas into requirements, MVP definitions, and roadmap decisions.'],
-            ['Solutions Engineering','Compare software options and plan how to adopt or integrate the right tools.'],
-            ['Workflow Modernization','Improve handoffs, reduce duplicate entry, and identify where automation can help.'],
-            ['Technical Liaison Services','Translate between business stakeholders, vendors, software teams, and leadership.'],
-            ['AI Opportunity Assessment','Prioritize practical AI and automation pilots by value, readiness, and risk.'],
-            ['Product Execution Support','Define implementation milestones, prepare for launch, and measure adoption.'],
-        ];
-    @endphp
-
     <section class="gs-shell gs-section relative pt-16 md:pt-24">
-        <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-            <div>
-                <p class="gs-eyebrow">Business-first systems consulting</p>
-                <h1 aria-label="Helping Organizations Adopt, Integrate, and Improve Software" class="mt-5 text-4xl font-bold leading-[1.04] tracking-[-0.045em] text-slate-50 sm:text-5xl md:text-6xl xl:text-7xl">Helping Organizations <span class="gs-gradient-text">Adopt, Integrate, and Improve Software</span></h1>
-                <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">Garcia Systems bridges the gap between business needs and technology by evaluating software solutions, integrating existing systems, and applying automation and AI where they create measurable value.</p>
-                <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <x-glow-button :href="route('contact')">Start a conversation <span aria-hidden="true">→</span></x-glow-button>
-                    <x-glow-button :href="route('services')" variant="secondary">Explore services</x-glow-button>
-                </div>
-                <ul class="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-400" aria-label="Consulting principles">
-                    @foreach(['Business-first thinking', 'Systems thinking', 'Measurable impact'] as $principle)
-                        <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgb(103_232_249)]" aria-hidden="true"></span>{{ $principle }}</li>
-                    @endforeach
-                </ul>
+        <div class="max-w-4xl">
+            <p class="gs-eyebrow">From software engineering to AI engineering</p>
+            <h1 class="mt-5 text-4xl font-bold leading-[1.04] tracking-[-0.045em] text-slate-50 sm:text-5xl md:text-6xl xl:text-7xl">Documenting my <span class="gs-gradient-text">move into AI</span></h1>
+            <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">I'm David Garcia, a software engineer with more than ten years of back-end experience. AI is changing what engineers do, so I'm learning to build with it, and sharing the journey here: what I study, what I build, and the news I follow each week.</p>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <x-glow-button :href="route('articles.index')">Read the articles <span aria-hidden="true">→</span></x-glow-button>
+                <x-glow-button :href="route('videos')" variant="secondary">Watch the videos</x-glow-button>
             </div>
-            <div data-hero-visualization><x-system-visual /></div>
-        </div>
-        <div class="mt-16 grid gap-4 md:grid-cols-3" data-reveal>
-            <x-feature-card title="Software Integration" description="Connect applications, APIs, and data so new tools work with the business systems you already use." />
-            <x-feature-card title="Solutions Engineering" description="Define business requirements, evaluate the available software, and plan how to put it to work." />
-            <x-feature-card title="AI and Workflow Automation" description="Assess where AI can help and automate routine work where it can save time or improve quality." />
         </div>
     </section>
 
-    <x-friction-system-section />
-
     <section class="gs-shell gs-section">
-        <x-section-heading eyebrow="How I work" title="How Garcia Systems Works" description="A practical consulting rhythm for moving from ambiguous friction to decisions, plans, and execution." />
-        <x-process-flow :steps="$process" />
+        <x-section-heading title="What you'll find" />
+        <div class="mt-10 grid gap-4 md:grid-cols-3" data-reveal>
+            <x-feature-card title="Weekly tech news" description="Short video recaps of The Batch and Laravel News." :href="route('videos')" linkText="Watch" />
+            <x-feature-card title="Study notes" description="Articles on machine learning and AI, written as I learn." :href="route('articles.index')" linkText="Read" />
+            <x-feature-card title="Projects" description="Code I build along the way, on GitHub." href="https://github.com/Garcia-Systems" linkText="GitHub" />
+        </div>
     </section>
 
     <section class="gs-shell gs-section">
-        <x-section-heading eyebrow="Services summary" title="Focused paths from business question to implementation decision." description="Use Garcia Systems when the problem is real, the technology path is unclear, and the team needs independent analysis and practical delivery structure." />
-        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            @foreach($services as $index => [$title, $description])
-                <x-service-system-card :title="$title" :description="$description" :href="route('services')" :index="$index" />
-            @endforeach
-        </div>
+        <x-section-heading title="Where I am now" />
+        <x-where-i-am-now class="mt-10" />
     </section>
 
     @if(config('garcia.features.opportunity_atlas'))
@@ -93,6 +61,16 @@
     @endforeach
 
     <section class="gs-shell gs-section pb-8">
-        <div class="gs-panel overflow-hidden border-cyan-300/30 px-7 py-14 text-center md:px-12 md:py-20"><div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgb(34_211_238/.16),transparent_46%)]" aria-hidden="true"></div><div class="relative"><p class="gs-eyebrow">Build the right system</p><h2 class="mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">Turn operational friction into a measurable execution path.</h2><p class="mx-auto mt-5 max-w-2xl text-slate-300">Start with a focused conversation about the business problem, the people involved, and the outcome that matters.</p><x-glow-button class="mt-8" :href="route('contact')">Start a conversation <span aria-hidden="true">→</span></x-glow-button></div></div>
+        <div class="gs-panel overflow-hidden border-cyan-300/30 px-7 py-14 text-center md:px-12 md:py-20">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgb(34_211_238/.16),transparent_46%)]" aria-hidden="true"></div>
+            <div class="relative">
+                <h2 class="mx-auto max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">Follow along</h2>
+                <p class="mx-auto mt-5 max-w-2xl text-lg text-slate-300">New videos every week on YouTube, and articles as I go. If you're hiring for AI engineering, I'd be glad to hear from you.</p>
+                <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                    <x-glow-button href="https://www.youtube.com/@GarciaSystems" target="_blank" rel="noopener noreferrer">YouTube</x-glow-button>
+                    <x-glow-button :href="route('contact')" variant="secondary">Contact</x-glow-button>
+                </div>
+            </div>
+        </div>
     </section>
 </x-layouts.app>

@@ -2,7 +2,6 @@
     $navItems = [
         ['label' => 'Home', 'route' => 'home', 'patterns' => ['home']],
         ['label' => 'About', 'route' => 'about', 'patterns' => ['about']],
-        ['label' => 'Services', 'route' => 'services', 'patterns' => ['services']],
         ...(config('garcia.features.opportunity_atlas') ? [['label' => 'Atlas', 'route' => 'atlas', 'patterns' => ['atlas*']]] : []),
         ...(config('garcia.features.ai_assessment') ? [['label' => 'Assessment', 'route' => 'assessment', 'patterns' => ['assessment*']]] : []),
         ['label' => 'Articles', 'route' => 'articles.index', 'patterns' => ['articles*']],

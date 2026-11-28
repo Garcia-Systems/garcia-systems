@@ -1,4 +1,4 @@
-<x-layouts.app title="Videos" page-description="Watch Garcia Systems explainers about business questions, workflow analysis, solution options, automation, and applied AI.">
+<x-layouts.app title="Videos" page-description="Weekly tech news recaps from Garcia Systems, covering The Batch, Laravel News, and what I'm learning on the way into AI engineering.">
     <section class="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <x-section-heading eyebrow="Videos" title="Short explainers for practical business and technology decisions." description="Use these videos to frame common operating problems and practical technology choices before committing to heavier implementation work." />
 
