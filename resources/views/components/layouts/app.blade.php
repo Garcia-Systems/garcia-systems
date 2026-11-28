@@ -16,19 +16,29 @@
     $metaDescription = str($pageDescription ?? $defaultDescription)->squish()->limit(160, '')->toString();
     $metaImage = $pageImage ?: asset('images/garcia-systems-og.png');
     $metaUrl = $canonicalUrl ?: url()->current();
+    $personId = url('/').'#david-garcia';
     $jsonLd = collect([
         [
             '@context' => 'https://schema.org',
-            '@type' => 'Organization',
-            'name' => $siteName,
+            '@type' => 'Person',
+            '@id' => $personId,
+            'name' => 'David Garcia',
             'url' => url('/'),
-            'description' => $defaultDescription,
+            'jobTitle' => 'Software engineer moving into AI engineering',
+            'sameAs' => [
+                'https://www.youtube.com/@GarciaSystems',
+                'https://substack.com/@garciasystems',
+                'https://github.com/Garcia-Systems',
+                'https://www.linkedin.com/in/netdavid/',
+            ],
         ],
         [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
             'name' => $siteName,
             'url' => url('/'),
+            'description' => $defaultDescription,
+            'author' => ['@type' => 'Person', '@id' => $personId, 'name' => 'David Garcia'],
         ],
     ])->merge(is_array($structuredData) && array_is_list($structuredData) ? $structuredData : [$structuredData])->filter()->values();
 @endphp

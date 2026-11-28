@@ -59,11 +59,11 @@ class Phase1FeatureTest extends TestCase
             ->assertSee('href="'.route('contact').'"', false);
     }
 
-    public function test_tools_page_returns_successfully(): void
+    public function test_tools_url_permanently_redirects_to_the_homepage(): void
     {
         $this->get('/tools')
-            ->assertOk()
-            ->assertSee('Tools');
+            ->assertStatus(301)
+            ->assertRedirect('/');
     }
 
     public function test_homepage_keeps_featured_content_and_drops_service_blocks(): void

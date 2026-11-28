@@ -65,7 +65,6 @@ class PageController extends Controller
     }
 
     public function videos() { return view('pages.videos', ['videos' => Video::published()->latest()->get()]); }
-    public function tools() { return view('pages.tools'); }
 
     public function atlas(Request $request)
     {

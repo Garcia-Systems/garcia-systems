@@ -105,7 +105,7 @@ class GarciaContentCommandsTest extends TestCase
         $this->seed(StarterPublicContentSeeder::class);
         $article = Article::published()->firstOrFail();
 
-        foreach (['/', '/tools', route('articles.show', $article)] as $url) {
+        foreach (['/', route('articles.show', $article)] as $url) {
             $this->get($url)->assertOk()->assertDontSee('opportunity-atlas', false);
         }
 
@@ -119,7 +119,7 @@ class GarciaContentCommandsTest extends TestCase
         $article = Article::published()->firstOrFail();
         $assessment = Assessment::create(['score' => 40]);
 
-        foreach (['/', '/tools', route('articles.show', $article)] as $url) {
+        foreach (['/', route('articles.show', $article)] as $url) {
             $this->get($url)->assertOk()->assertDontSee('ai-readiness-assessment', false);
         }
 
@@ -133,7 +133,7 @@ class GarciaContentCommandsTest extends TestCase
         Config::set('garcia.features.ai_assessment', false);
         Config::set('garcia.features.opportunity_atlas', false);
 
-        $this->get('/tools')->assertOk()->assertDontSee('Open tool')->assertDontSee('Explore');
+        $this->get('/tools')->assertStatus(301)->assertRedirect('/');
         $this->get('/ai-readiness-assessment')->assertNotFound();
         $this->get('/opportunity-atlas')->assertNotFound();
     }

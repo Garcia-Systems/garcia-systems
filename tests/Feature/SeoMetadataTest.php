@@ -58,7 +58,16 @@ class SeoMetadataTest extends TestCase
             ->assertSee('<meta property="og:description" content="Garcia Systems is David Garcia&#039;s personal site documenting a move from software engineering into AI engineering: study notes, projects, and weekly tech news.">', false)
             ->assertSee('<meta property="og:title" content="Garcia Systems">', false)
             ->assertSee('<link rel="canonical" href="'.route('home').'">', false)
-            ->assertSee('"@type":"Organization"', false)
-            ->assertSee('"@type":"WebSite"', false);
+            ->assertDontSee('"@type":"Organization"', false)
+            ->assertSee('"@type":"Person"', false)
+            ->assertSee('"name":"David Garcia"', false)
+            ->assertSee('"jobTitle":"Software engineer moving into AI engineering"', false)
+            ->assertSee('"sameAs":["https://www.youtube.com/@GarciaSystems","https://substack.com/@garciasystems","https://github.com/Garcia-Systems","https://www.linkedin.com/in/netdavid/"]', false)
+            ->assertSee('"@type":"WebSite"', false)
+            ->assertSee('"author":{"@type":"Person"', false)
+            ->assertSee('<meta property="og:image" content="'.asset('images/garcia-systems-og.png').'">', false);
+
+        $this->assertFileExists(public_path('images/garcia-systems-og.png'));
+        $this->assertSame([1200, 630], array_slice(getimagesize(public_path('images/garcia-systems-og.png')), 0, 2));
     }
 }

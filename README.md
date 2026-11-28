@@ -9,7 +9,7 @@ Garcia Systems is David Garcia's personal site, built with Laravel. It documents
 - Homepage with a 3D learning-path hero and a "Where I am now" list (edit `where_i_am_now` in `config/garcia.php`; it also drives the About page and the hero's "You are here" marker).
 - Articles (study notes) and videos (weekly tech news recaps), managed in the admin area.
 - About and Contact pages.
-- Earlier consulting-era features that are hidden behind feature flags and off by default: the AI Readiness Assessment (`FEATURE_AI_ASSESSMENT`) and the Opportunity Atlas (`FEATURE_OPPORTUNITY_ATLAS`), plus the `/tools` page that links to them.
+- Earlier consulting-era features that are hidden behind feature flags and off by default: the AI Readiness Assessment (`FEATURE_AI_ASSESSMENT`) and the Opportunity Atlas (`FEATURE_OPPORTUNITY_ATLAS`). The old `/services` and `/tools` URLs redirect to the homepage.
 
 ## Local Development
 
