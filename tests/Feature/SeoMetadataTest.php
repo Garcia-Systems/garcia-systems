@@ -30,7 +30,10 @@ class SeoMetadataTest extends TestCase
             ->assertSee('<meta property="og:title" content="Workflow Modernization SEO Title">', false)
             ->assertSee('<link rel="canonical" href="'.route('articles.show', $article).'">', false)
             ->assertSee('"@type":"Article"', false)
-            ->assertSee('"headline":"Workflow Modernization SEO Title"', false);
+            ->assertSee('"headline":"Workflow Modernization SEO Title"', false)
+            ->assertSee('"author":{"@type":"Person","@id":"'.url('/').'#david-garcia","name":"David Garcia"', false)
+            ->assertSee('"publisher":{"@type":"WebSite","@id":"'.url('/').'#website","name":"Garcia Systems"', false)
+            ->assertDontSee('"@type":"Organization"', false);
     }
 
     public function test_article_pages_fall_back_to_excerpt_when_seo_description_is_missing(): void

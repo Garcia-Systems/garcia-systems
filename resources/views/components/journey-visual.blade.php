@@ -34,7 +34,7 @@
             'x' => round(50 + $x * $scale, 2),
             'y' => round(50 - $y * $scale, 2),
             'state' => match (true) {
-                $hereIndex === null => 'next',
+                $hereIndex === null => 'done',
                 $index < $hereIndex => 'done',
                 $index === $hereIndex => 'current',
                 in_array($step['key'], $alsoStudying, true) => 'active',
@@ -57,8 +57,8 @@
         );
     };
     $segments = collect(range(0, $steps->count() - 2));
-    $travelled = $segments->filter(fn ($i) => $hereIndex !== null && $i < $hereIndex)->map($segment)->implode(' ');
-    $ahead = $segments->filter(fn ($i) => $hereIndex === null || $i >= $hereIndex)->map($segment)->implode(' ');
+    $travelled = $segments->filter(fn ($i) => $hereIndex === null || $i < $hereIndex)->map($segment)->implode(' ');
+    $ahead = $segments->filter(fn ($i) => $hereIndex !== null && $i >= $hereIndex)->map($segment)->implode(' ');
 
     $hereStep = $hereIndex === null ? null : $steps[$hereIndex];
     $hereDetail = $here ? $here['title'].(! empty($here['author']) ? ' ('.$here['author'].')' : '').': '.$here['status'] : null;

@@ -35,6 +35,7 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
+            '@id' => url('/').'#website',
             'name' => $siteName,
             'url' => url('/'),
             'description' => $defaultDescription,

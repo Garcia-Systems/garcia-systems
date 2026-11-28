@@ -64,7 +64,8 @@ export function createHeroJourney(root, { animate = true } = {}) {
 
     const curve = new THREE.CatmullRomCurve3(steps.map((step) => step.position), false, 'catmullrom', 0.5);
     const currentIndex = steps.findIndex((step) => step.state === 'current');
-    const reached = currentIndex < 0 ? 0 : currentIndex / (steps.length - 1);
+    // Without a marker the whole path is shown as travelled.
+    const reached = currentIndex < 0 ? 1 : currentIndex / (steps.length - 1);
 
     createPath(curve, reached, journey);
     const nodeGeometry = new THREE.IcosahedronGeometry(0.2, 1);
