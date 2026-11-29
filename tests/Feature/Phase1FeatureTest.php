@@ -41,8 +41,8 @@ class Phase1FeatureTest extends TestCase
             ->assertSee('From software engineering to AI engineering')
             ->assertSee('Documenting my', false)
             ->assertSee("AI is changing what engineers do, so I'm learning to build with it, and sharing the journey here: what I study, what I build, and the news I follow each week.", false)
-            ->assertSee('Video explainers')
-            ->assertSee("Short explainers on what I'm studying, from machine learning to distributed systems. Weekly AI and software news recaps are coming.")
+            ->assertSee('News recaps and explainers')
+            ->assertSee("Weekly AI and software news recaps, plus short explainers on what I'm studying.")
             ->assertDontSee('Weekly tech news')
             ->assertSee('Study notes')
             ->assertSee('Projects');

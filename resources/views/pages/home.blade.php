@@ -17,7 +17,7 @@
     <section class="gs-shell gs-section">
         <x-section-heading title="What you'll find" />
         <div class="mt-10 grid gap-4 md:grid-cols-3" data-reveal>
-            <x-feature-card title="Video explainers" description="Short explainers on what I'm studying, from machine learning to distributed systems. Weekly AI and software news recaps are coming." :href="route('videos')" linkText="Watch" />
+            <x-feature-card title="News recaps and explainers" description="Weekly AI and software news recaps, plus short explainers on what I'm studying." :href="route('videos')" linkText="Watch" />
             <x-feature-card title="Study notes" description="Articles on machine learning and AI, written as I learn." :href="route('articles.index')" linkText="Read" />
             <x-feature-card title="Projects" description="Code I build along the way, on GitHub." href="https://github.com/Garcia-Systems" linkText="GitHub" />
         </div>
@@ -50,7 +50,7 @@
         </section>
     @endif
 
-    @foreach([['Study notes','Latest articles','Notes on machine learning and AI, written as I work through the books, courses, and projects.','articles'], ['Video explainers','Latest videos',"Short explainers on what I'm studying, from machine learning to distributed systems. Weekly AI and software news recaps are coming.",'videos']] as [$eyebrow,$heading,$description,$type])
+    @foreach([['Study notes','Latest articles','Notes on machine learning and AI, written as I work through the books, courses, and projects.','articles'], ['News recaps and explainers','Latest videos',"Weekly AI and software news recaps, plus short explainers on what I'm studying.",'videos']] as [$eyebrow,$heading,$description,$type])
         <section class="gs-shell py-14 md:py-20">
             <x-section-heading :eyebrow="$eyebrow" :title="$heading" :description="$description" />
             <div class="mt-8 grid gap-5 md:grid-cols-3">

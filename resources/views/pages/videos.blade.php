@@ -1,6 +1,6 @@
-<x-layouts.app title="Videos" :canonical-url="$videos->currentPage() > 1 ? route('videos', ['page' => $videos->currentPage()]) : route('videos')" page-description="Short explainers on what I'm studying, from machine learning to distributed systems. Weekly AI and software news recaps are coming.">
+<x-layouts.app title="Videos" :canonical-url="$videos->currentPage() > 1 ? route('videos', ['page' => $videos->currentPage()]) : route('videos')" page-description="Weekly AI and software news recaps, plus short explainers on what I'm studying: machine learning, distributed systems, and digital banking.">
     <section class="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        <x-section-heading eyebrow="Videos" title="Short explainers on what I'm studying." description="From machine learning to distributed systems. Weekly AI and software news recaps are coming. New videos go up on my YouTube channel, @GarciaSystems." />
+        <x-section-heading eyebrow="Videos" title="Weekly news recaps and short explainers." description="Weekly AI and software news recaps (The Batch, This Week in Laravel, and the Garcia Systems Weekly Update), plus short explainers on what I'm studying: machine learning, distributed systems, and digital banking. New videos go up on my YouTube channel, @GarciaSystems." />
 
         <div class="mt-8 grid gap-5 md:grid-cols-3">
             @forelse($videos as $video)
