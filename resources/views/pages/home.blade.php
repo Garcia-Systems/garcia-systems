@@ -57,7 +57,7 @@
                 @if($type === 'articles')
                     @forelse($articles as $article)<x-feature-card :title="$article->title" :description="$article->excerpt" :href="route('articles.show',$article)" linkText="Read" />@empty<x-card><h3 class="text-xl font-semibold">No articles yet.</h3><p class="mt-2 text-slate-300">Study notes will appear here as I write them.</p></x-card>@endforelse
                 @else
-                    @forelse($videos as $video)<x-card><p class="gs-eyebrow">Video · <time datetime="{{ $video->created_at->toDateString() }}">{{ $video->created_at->format('M j, Y') }}</time></p><h3 class="mt-3 text-xl font-semibold">{{ $video->title }}</h3><p class="mt-2 text-slate-300">{{ $video->description }}</p><a class="gs-link gs-focus mt-5 inline-block rounded-sm" href="{{ $video->url }}">Watch <span aria-hidden="true">→</span></a></x-card>@empty<x-card><h3 class="text-xl font-semibold">No videos yet.</h3><p class="mt-2 text-slate-300">Videos will appear here as I publish them.</p></x-card>@endforelse
+                    @forelse($videos as $video)<x-card><p class="gs-eyebrow">Video · <time datetime="{{ $video->display_date->toDateString() }}">{{ $video->display_date->format('M j, Y') }}</time></p><h3 class="mt-3 text-xl font-semibold">{{ $video->title }}</h3><p class="mt-2 text-slate-300">{{ $video->description }}</p><a class="gs-link gs-focus mt-5 inline-block rounded-sm" href="{{ $video->url }}">Watch <span aria-hidden="true">→</span></a></x-card>@empty<x-card><h3 class="text-xl font-semibold">No videos yet.</h3><p class="mt-2 text-slate-300">Videos will appear here as I publish them.</p></x-card>@endforelse
                 @endif
             </div>
         </section>

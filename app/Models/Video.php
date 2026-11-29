@@ -20,12 +20,14 @@ class Video extends Model
         'transcript',
         'article_id',
         'is_published',
+        'published_on',
     ];
 
     protected function casts(): array
     {
         return [
             'is_published' => 'boolean',
+            'published_on' => 'date',
         ];
     }
 
@@ -73,6 +75,19 @@ class Video extends Model
     public function article()
     {
         return $this->belongsTo(Article::class);
+    }
+
+    /** The date shown publicly: the entered publish date, or the date the video was added. */
+    public function getDisplayDateAttribute(): ?\Illuminate\Support\Carbon
+    {
+        return $this->published_on ?? $this->created_at;
+    }
+
+    public function scopeNewestFirst(Builder $query): Builder
+    {
+        return $query
+            ->orderByRaw('COALESCE(published_on, created_at) DESC')
+            ->orderByDesc('id');
     }
 
     public function scopePublished(Builder $query): Builder

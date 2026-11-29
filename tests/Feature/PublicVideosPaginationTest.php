@@ -89,6 +89,44 @@ class PublicVideosPaginationTest extends TestCase
         $this->get('/videos?page=2')->assertNotFound();
     }
 
+    public function test_published_on_date_is_shown_and_drives_the_order_with_fallback_to_added_date(): void
+    {
+        $this->travelTo('2026-10-15 12:00:00');
+        $this->createVideos(3); // added Oct 13 (01), Oct 14 (02), Oct 15 (03)
+
+        Video::where('slug', 'weekly-recap-01')->first()->update(['published_on' => '2026-11-20']);
+        Video::where('slug', 'weekly-recap-03')->first()->update(['published_on' => '2026-01-05']);
+
+        $expected = [
+            '<time datetime="2026-11-20">Nov 20, 2026</time>', 'Weekly Recap 01',
+            '<time datetime="2026-10-14">Oct 14, 2026</time>', 'Weekly Recap 02',
+            '<time datetime="2026-01-05">Jan 5, 2026</time>', 'Weekly Recap 03',
+        ];
+
+        $this->get('/videos')->assertOk()->assertSeeInOrder($expected, false);
+        $this->get('/')->assertOk()->assertSeeInOrder($expected, false);
+    }
+
+    public function test_admin_can_set_and_clear_the_published_on_date(): void
+    {
+        $user = \App\Models\User::factory()->create();
+        $payload = ['title' => 'Dated Video', 'slug' => 'dated-video', 'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'description' => 'Dated.', 'is_published' => '1'];
+
+        $this->actingAs($user)->post(route('admin.videos.store'), $payload + ['published_on' => '2026-09-01'])->assertSessionHasNoErrors();
+        $video = Video::where('slug', 'dated-video')->firstOrFail();
+        $this->assertSame('2026-09-01', $video->published_on->toDateString());
+
+        $this->actingAs($user)->get(route('admin.videos.edit', $video))
+            ->assertOk()
+            ->assertSee('name="published_on" value="2026-09-01"', false);
+
+        $this->actingAs($user)->put(route('admin.videos.update', $video), $payload + ['published_on' => 'not-a-date'])->assertSessionHasErrors('published_on');
+
+        $this->actingAs($user)->put(route('admin.videos.update', $video), $payload + ['published_on' => ''])->assertSessionHasNoErrors();
+        $this->assertNull($video->fresh()->published_on);
+        $this->assertSame($video->created_at->toDateString(), $video->fresh()->display_date->toDateString());
+    }
+
     public function test_empty_videos_page_still_renders(): void
     {
         $this->get('/videos')->assertOk()->assertSee('No videos yet.');

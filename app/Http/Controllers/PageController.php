@@ -33,7 +33,7 @@ class PageController extends Controller
     {
         return view('pages.home', [
             'articles' => Article::published()->latest('published_at')->take(3)->get(),
-            'videos' => Video::published()->latest()->take(3)->get(),
+            'videos' => Video::published()->newestFirst()->take(3)->get(),
             'atlasChains' => config('garcia.features.opportunity_atlas') ? $this->atlasChains() : collect(),
         ]);
     }
@@ -67,7 +67,7 @@ class PageController extends Controller
     public function videos()
     {
         // Same page size and paginator as the public articles index.
-        $videos = Video::published()->latest()->latest('id')->paginate(9)->withQueryString();
+        $videos = Video::published()->newestFirst()->paginate(9)->withQueryString();
 
         abort_if($videos->currentPage() > $videos->lastPage(), 404);
 
@@ -132,7 +132,7 @@ class PageController extends Controller
             ->get();
 
         $articles = Article::published()->latest('published_at')->get();
-        $videos = Video::published()->latest()->get();
+        $videos = Video::published()->newestFirst()->get();
         $services = collect([
             'Product Discovery',
             'Solutions Engineering',

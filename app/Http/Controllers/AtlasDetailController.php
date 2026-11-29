@@ -119,7 +119,7 @@ class AtlasDetailController extends Controller
             'solutionPatterns' => $solutionPatterns,
             'capabilities' => $capabilities,
             'articles' => Article::published()->latest('published_at')->take(6)->get(),
-            'videos' => Video::published()->latest()->take(6)->get(),
+            'videos' => Video::published()->newestFirst()->take(6)->get(),
         ]);
     }
 

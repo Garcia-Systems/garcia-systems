@@ -81,6 +81,7 @@ class VideoController extends Controller
             'title' => ['required', 'string', 'max:255'], 'slug' => ['nullable', 'string', 'max:255', Rule::unique('videos', 'slug')->ignore($video)],
             'youtube_url' => ['required', 'url', 'max:2048', function ($attribute, $value, $fail) { if (! Video::parseYoutubeVideoId($value)) $fail('Enter a valid YouTube video URL.'); }], 'description' => ['required', 'string'], 'transcript' => ['nullable', 'string'],
             'article_id' => ['nullable', 'exists:articles,id'], 'is_published' => ['nullable', 'boolean'],
+            'published_on' => ['nullable', 'date_format:Y-m-d'],
         ]);
     }
     private function formData(Video $video): array { return ['video' => $video, 'articles' => Article::orderBy('title')->get()]; }
