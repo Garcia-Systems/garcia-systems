@@ -15,7 +15,7 @@
         <x-where-i-am-now class="mt-6" stacked />
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">My background</h2>
-        <p class="mt-6 text-lg text-slate-300">I've spent more than ten years building back-end systems in PHP and SQL, much of it for warehouse and logistics operations. I have a BA in Public Policy from William &amp; Mary and an MS in Computer Science from Christopher Newport University, and I'm bilingual in English and Spanish.</p>
+        <p class="mt-6 text-lg text-slate-300">I've spent more than ten years as a back-end engineer working with PHP, Laravel and SQL. I've built clinical-research information systems for NIH contractors, strategic-planning and HR reporting for the Pan American Health Organization, and eCommerce and fulfillment integrations at SellBackYourBook and World of Books. Most recently, I designed benchmark tasks to evaluate AI coding agents. Across all of it, the work has been the same: turning complex relational data into systems people can rely on. I have a BA in Public Policy from William &amp; Mary and an MS in Computer Science from Christopher Newport University, and I'm bilingual in English and Spanish.</p>
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Say hello</h2>
         <p class="mt-6 text-lg text-slate-300">If you're on a similar path, or you'd like to talk about anything here, write to me through the <a class="gs-link gs-focus rounded-sm" href="{{ route('contact') }}">contact page</a>. And if you're hiring for AI engineering, I'd be glad to hear from you.</p>
