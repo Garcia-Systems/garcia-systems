@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\TagController as AdminTagController;
 use App\Http\Controllers\Admin\VideoController as AdminVideoController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -34,6 +35,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::delete('/atlas/{resource}/{id}', [AdminAtlasController::class, 'destroy'])->name('atlas.destroy');
 });
 Route::get('/', [PageController::class,'home'])->name('home');
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 Route::get('/about', [PageController::class,'about'])->name('about');
 Route::permanentRedirect('/services', '/');
 Route::get('/articles', [ArticleController::class,'index'])->name('articles.index');
