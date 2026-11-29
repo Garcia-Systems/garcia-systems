@@ -1,4 +1,4 @@
-<x-layouts.app title="Videos" page-description="Weekly tech news recaps from Garcia Systems, covering The Batch, Laravel News, and what I'm learning on the way into AI engineering.">
+<x-layouts.app title="Videos" :canonical-url="$videos->currentPage() > 1 ? route('videos', ['page' => $videos->currentPage()]) : route('videos')" page-description="Weekly tech news recaps from Garcia Systems, covering The Batch, Laravel News, and what I'm learning on the way into AI engineering.">
     <section class="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <x-section-heading eyebrow="Videos" title="Weekly tech news, in short recaps." description="Each week I recap the AI and software news I follow, including The Batch and Laravel News. New videos go up on my YouTube channel, @GarciaSystems." />
 
@@ -25,5 +25,8 @@
                 </x-card>
             @endforelse
         </div>
+        @if($videos->hasPages())
+            <div class="mt-8">{{ $videos->links() }}</div>
+        @endif
     </section>
 </x-layouts.app>

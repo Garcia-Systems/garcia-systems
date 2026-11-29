@@ -1,0 +1,96 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Video;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicVideosPaginationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    /** Creates published videos numbered 01..$count, where a higher number is newer. */
+    private function createVideos(int $count): void
+    {
+        foreach (range(1, $count) as $number) {
+            $label = str_pad((string) $number, 2, '0', STR_PAD_LEFT);
+
+            Video::create([
+                'title' => "Weekly Recap {$label}",
+                'slug' => "weekly-recap-{$label}",
+                'url' => "https://example.com/videos/{$label}",
+                'description' => 'Recap.',
+                'is_published' => true,
+            ])->forceFill(['created_at' => now()->subDays($count - $number)])->save();
+        }
+    }
+
+    public function test_first_page_shows_the_nine_newest_videos_and_pagination_links(): void
+    {
+        $this->createVideos(11);
+
+        $response = $this->get('/videos')->assertOk();
+
+        $response->assertSeeInOrder(['Weekly Recap 11', 'Weekly Recap 10', 'Weekly Recap 03']);
+        foreach (range(3, 11) as $number) {
+            $response->assertSee('Weekly Recap '.str_pad((string) $number, 2, '0', STR_PAD_LEFT));
+        }
+        $response->assertDontSee('Weekly Recap 02')
+            ->assertDontSee('Weekly Recap 01')
+            ->assertSee('aria-label="Pagination Navigation"', false)
+            ->assertSee(route('videos', ['page' => 2]), false)
+            ->assertSee('<link rel="canonical" href="'.route('videos').'">', false);
+
+        $this->assertSame(9, substr_count($response->getContent(), 'Watch on YouTube'));
+    }
+
+    public function test_second_page_shows_the_remaining_videos_with_a_self_referencing_canonical(): void
+    {
+        $this->createVideos(11);
+
+        $response = $this->get('/videos?page=2')->assertOk();
+
+        $response->assertSeeInOrder(['Weekly Recap 02', 'Weekly Recap 01'])
+            ->assertDontSee('Weekly Recap 03')
+            ->assertDontSee('Weekly Recap 11')
+            ->assertSee('aria-label="Pagination Navigation"', false)
+            ->assertSee('<link rel="canonical" href="'.route('videos', ['page' => 2]).'">', false);
+
+        $this->assertSame(2, substr_count($response->getContent(), 'Watch on YouTube'));
+    }
+
+    public function test_pagination_links_preserve_other_query_parameters(): void
+    {
+        $this->createVideos(11);
+
+        $this->get('/videos?ref=newsletter')
+            ->assertOk()
+            ->assertSee('ref=newsletter', false)
+            ->assertSee('page=2', false);
+    }
+
+    public function test_out_of_range_page_returns_not_found(): void
+    {
+        $this->createVideos(11);
+
+        $this->get('/videos?page=3')->assertNotFound();
+    }
+
+    public function test_no_pagination_links_when_videos_fit_on_one_page(): void
+    {
+        $this->createVideos(9);
+
+        $this->get('/videos')
+            ->assertOk()
+            ->assertSee('Weekly Recap 01')
+            ->assertDontSee('aria-label="Pagination Navigation"', false);
+
+        $this->get('/videos?page=2')->assertNotFound();
+    }
+
+    public function test_empty_videos_page_still_renders(): void
+    {
+        $this->get('/videos')->assertOk()->assertSee('No videos yet.');
+    }
+}

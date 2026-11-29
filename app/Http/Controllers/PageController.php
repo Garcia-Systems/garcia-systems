@@ -64,7 +64,15 @@ class PageController extends Controller
         return view('pages.about');
     }
 
-    public function videos() { return view('pages.videos', ['videos' => Video::published()->latest()->get()]); }
+    public function videos()
+    {
+        // Same page size and paginator as the public articles index.
+        $videos = Video::published()->latest()->latest('id')->paginate(9)->withQueryString();
+
+        abort_if($videos->currentPage() > $videos->lastPage(), 404);
+
+        return view('pages.videos', ['videos' => $videos]);
+    }
 
     public function atlas(Request $request)
     {
