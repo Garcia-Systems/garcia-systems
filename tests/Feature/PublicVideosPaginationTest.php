@@ -93,4 +93,22 @@ class PublicVideosPaginationTest extends TestCase
     {
         $this->get('/videos')->assertOk()->assertSee('No videos yet.');
     }
+
+    public function test_videos_page_describes_explainers_and_shows_each_video_date(): void
+    {
+        $this->travelTo('2026-10-15 12:00:00');
+        $this->createVideos(2);
+
+        $this->get('/videos')
+            ->assertOk()
+            ->assertSee("Short explainers on what I'm studying.")
+            ->assertSee('From machine learning to distributed systems. Weekly AI and software news recaps are coming.')
+            ->assertDontSee('Weekly tech news')
+            ->assertDontSee('The Batch')
+            ->assertSeeInOrder(['<time datetime="2026-10-15">Oct 15, 2026</time>', 'Weekly Recap 02', '<time datetime="2026-10-14">Oct 14, 2026</time>', 'Weekly Recap 01'], false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<time datetime="2026-10-15">Oct 15, 2026</time>', false);
+    }
 }
