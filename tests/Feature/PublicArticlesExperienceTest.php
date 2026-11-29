@@ -67,6 +67,88 @@ class PublicArticlesExperienceTest extends TestCase
             ->assertSee('category=operations', false);
     }
 
+    private function createAutomationArticles(int $count): void
+    {
+        $category = Category::create(['name' => 'Operations', 'slug' => 'operations']);
+
+        foreach (range(1, $count) as $number) {
+            $label = str_pad((string) $number, 2, '0', STR_PAD_LEFT);
+
+            Article::create([
+                'category_id' => $category->id,
+                'title' => "Workflow Automation {$label}",
+                'slug' => "workflow-automation-{$label}",
+                'excerpt' => 'Automation pagination example.',
+                'body' => 'Pagination body.',
+                'published_at' => now()->subDays($number),
+            ]);
+        }
+    }
+
+    public function test_first_page_of_articles_keeps_the_plain_canonical(): void
+    {
+        $this->createAutomationArticles(11);
+
+        $this->get('/articles')
+            ->assertOk()
+            ->assertSee('Workflow Automation 09')
+            ->assertDontSee('Workflow Automation 10')
+            ->assertSee('<link rel="canonical" href="'.route('articles.index').'">', false);
+    }
+
+    public function test_second_page_of_articles_has_a_self_referencing_canonical(): void
+    {
+        $this->createAutomationArticles(11);
+
+        $this->get('/articles?page=2')
+            ->assertOk()
+            ->assertSee('Workflow Automation 10')
+            ->assertSee('Workflow Automation 11')
+            ->assertDontSee('Workflow Automation 09')
+            ->assertSee('<link rel="canonical" href="'.e(route('articles.index', ['page' => 2])).'">', false);
+    }
+
+    public function test_second_page_canonical_includes_active_filters_only(): void
+    {
+        $this->createAutomationArticles(11);
+
+        $this->get('/articles?ref=newsletter&category=operations&page=2&q=automation')
+            ->assertOk()
+            ->assertSee('Workflow Automation 11')
+            ->assertSee('<link rel="canonical" href="'.e(route('articles.index', ['q' => 'automation', 'category' => 'operations', 'page' => 2])).'">', false);
+
+        $this->get('/articles?category=operations&page=2')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="'.e(route('articles.index', ['category' => 'operations', 'page' => 2])).'">', false);
+    }
+
+    public function test_article_page_beyond_the_last_page_returns_not_found(): void
+    {
+        $this->createAutomationArticles(11);
+
+        $this->get('/articles?page=3')->assertNotFound();
+        $this->get('/articles?q=automation&page=3')->assertNotFound();
+        $this->get('/articles?q=nothing-matches-this&page=2')->assertNotFound();
+    }
+
+    public function test_filters_with_no_results_still_render_the_empty_state_on_page_one(): void
+    {
+        $this->createAutomationArticles(2);
+
+        $this->get('/articles?q=nothing-matches-this')
+            ->assertOk()
+            ->assertSee('No articles match those filters.');
+
+        $this->get('/articles?q=nothing-matches-this&page=1')
+            ->assertOk()
+            ->assertSee('No articles match those filters.');
+    }
+
+    public function test_articles_index_renders_with_no_articles_at_all(): void
+    {
+        $this->get('/articles')->assertOk()->assertSee('No articles match those filters.');
+    }
+
     public function test_article_detail_renders_metadata_featured_image_and_related_articles(): void
     {
         $strategy = Category::create(['name' => 'Strategy', 'slug' => 'strategy']);

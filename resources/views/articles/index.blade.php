@@ -1,4 +1,4 @@
-<x-layouts.app title="Articles">
+<x-layouts.app title="Articles" :canonical-url="$canonicalUrl">
     <section class="mx-auto max-w-6xl px-6 py-16">
         <div class="max-w-3xl">
             <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Study notes</p>

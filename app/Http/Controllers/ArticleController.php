@@ -32,8 +32,16 @@ class ArticleController extends Controller
 
         $articles = $query->paginate(9)->withQueryString();
 
+        abort_if($articles->currentPage() > $articles->lastPage(), Response::HTTP_NOT_FOUND);
+
+        // Page 2+ is its own canonical URL, keeping only the active filters.
+        $canonicalUrl = $articles->currentPage() > 1
+            ? route('articles.index', array_filter(['q' => $search, 'category' => $category], fn ($value) => $value !== '') + ['page' => $articles->currentPage()])
+            : null;
+
         return view('articles.index', [
             'articles' => $articles,
+            'canonicalUrl' => $canonicalUrl,
             'categories' => Category::whereHas('articles', fn ($query) => $query->published())->orderBy('name')->get(),
             'search' => $search,
             'selectedCategory' => $category,
