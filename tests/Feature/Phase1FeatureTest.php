@@ -61,7 +61,7 @@ class Phase1FeatureTest extends TestCase
                 'My background',
                 'Education',
                 'MS in Computer Science, Christopher Newport University',
-                'BA in Public Policy, William & Mary',
+                'BA in Public Policy, minor in Computer Science — William & Mary',
                 "Accepted to William & Mary's MS in Business Analytics program, with a scholarship",
                 'Outside of software',
             ])

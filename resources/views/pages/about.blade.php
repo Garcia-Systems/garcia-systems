@@ -24,7 +24,7 @@
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Education</h2>
         <ul class="mt-6 list-disc space-y-4 pl-6 text-lg text-slate-300 marker:text-cyan-300">
             <li><strong class="font-semibold text-white">MS in Computer Science</strong>, Christopher Newport University</li>
-            <li><strong class="font-semibold text-white">BA in Public Policy</strong>, William &amp; Mary</li>
+            <li><strong class="font-semibold text-white">BA in Public Policy</strong>, minor in Computer Science — William &amp; Mary</li>
             <li>Accepted to William &amp; Mary's MS in Business Analytics program, with a scholarship</li>
         </ul>
 
