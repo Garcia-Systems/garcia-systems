@@ -1,7 +1,7 @@
 <x-layouts.app title="About" page-description="Garcia Systems is where David Garcia, a software engineer in Williamsburg, Virginia, documents the move from back-end development into AI engineering.">
     <section class="mx-auto max-w-3xl px-6 py-16">
         <h1 class="text-4xl font-bold text-white md:text-6xl">About</h1>
-        <p class="mt-6 text-lg text-slate-300">Garcia Systems is where I share my interest in software engineering.@if(config('garcia.services_enabled')) It's mainly where I document my AI journey, and I also take on a small number of projects for local businesses; see <a class="gs-link gs-focus rounded-sm" href="{{ route('work-with-me') }}">Work with me</a>.@else It's where I document my move into AI engineering.@endif I'm David Garcia, a software engineer in Williamsburg, Virginia.</p>
+        <p class="mt-6 text-lg text-slate-300">Garcia Systems is where I@if(config('garcia.services_enabled')) share my interest in software engineering. It's mainly where I document my AI journey, and I also take on a small number of projects for local businesses; see <a class="gs-link gs-focus rounded-sm" href="{{ route('work-with-me') }}">Work with me</a>.@else document my move into AI engineering.@endif I'm David Garcia, a software engineer in Williamsburg, Virginia.</p>
         <p class="mt-4 text-lg text-slate-300">That interest has changed a lot with AI. AI now does much of the work software engineers used to do, so I'm transitioning into AI engineering. I believe that's how engineers stay relevant: by learning to build with AI, not just next to it. This site documents that journey.</p>
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">What this site is for</h2>

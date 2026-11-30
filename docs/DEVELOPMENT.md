@@ -8,7 +8,7 @@ The Laravel application behind [garciasystems.org](https://garciasystems.org). C
 - Articles (study notes) and videos (weekly tech news recaps), managed in the admin area.
 - About and Contact pages.
 - Earlier consulting-era features that are hidden behind feature flags and off by default: the AI Readiness Assessment (`FEATURE_AI_ASSESSMENT`) and the Opportunity Atlas (`FEATURE_OPPORTUNITY_ATLAS`). The old `/services` and `/tools` URLs redirect to the homepage.
-- The side business (the Work with me page, the footer phone, the Contact page's business line and Call/Text buttons) is behind `SERVICES_ENABLED` (`garcia.services_enabled`) and is off by default while it is paused.
+- The side business (the Work with me page, the footer phone and "Se habla español", the Contact page's business line and Call/Text buttons) is behind `SERVICES_ENABLED` (`garcia.services_enabled`) and is off by default while it is paused.
 
 ## Local Development
 

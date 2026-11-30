@@ -39,7 +39,7 @@ class PublicPositioningTest extends TestCase
             ->assertOk()
             ->assertDontSee("It isn't a consulting firm.", false)
             ->assertDontSee("It's a website I built to document what I'm learning and building.", false)
-            ->assertSeeText("Garcia Systems is where I share my interest in software engineering. It's where I document my move into AI engineering. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
+            ->assertSeeText("Garcia Systems is where I document my move into AI engineering. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
             ->assertDontSeeText('a small number of projects for local businesses')
             ->assertSee('What this site is for')
             ->assertSee('Where I am now')

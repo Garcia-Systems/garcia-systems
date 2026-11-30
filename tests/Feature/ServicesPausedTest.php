@@ -45,12 +45,13 @@ class ServicesPausedTest extends TestCase
             ->assertDontSee('work-with-me', false);
     }
 
-    public function test_footer_keeps_the_business_line_without_the_phone(): void
+    public function test_footer_keeps_the_business_line_without_the_phone_or_spanish_line(): void
     {
         foreach (self::PUBLIC_PAGES as $path) {
             $this->get($path)
                 ->assertOk()
-                ->assertSeeText('Garcia Systems LLC · Williamsburg, VA · Se habla español')
+                ->assertSee('Garcia Systems LLC · Williamsburg, VA</p>', false)
+                ->assertDontSee('Se habla español')
                 ->assertDontSee('508-0442')
                 ->assertDontSee('tel:', false)
                 ->assertDontSee('sms:', false);
@@ -80,7 +81,8 @@ class ServicesPausedTest extends TestCase
     {
         $this->get('/about')
             ->assertOk()
-            ->assertSeeText("Garcia Systems is where I share my interest in software engineering. It's where I document my move into AI engineering. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
+            ->assertSeeText("Garcia Systems is where I document my move into AI engineering. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
+            ->assertDontSeeText('where I share my interest in software engineering')
             ->assertDontSeeText('a small number of projects for local businesses');
     }
 }

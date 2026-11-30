@@ -107,7 +107,8 @@ class WorkWithMePageTest extends TestCase
 
         $this->get('/about')
             ->assertSeeText("It's mainly where I document my AI journey, and I also take on a small number of projects for local businesses; see Work with me. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
-            ->assertDontSeeText("It's where I document my move into AI engineering.", false);
+            ->assertSeeText("Garcia Systems is where I share my interest in software engineering. It's mainly where I document my AI journey", false)
+            ->assertDontSeeText('where I document my move into AI engineering');
     }
 
     public function test_consultation_button_links_to_the_contact_form(): void
