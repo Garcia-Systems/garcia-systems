@@ -56,7 +56,15 @@ class Phase1FeatureTest extends TestCase
             ->assertOk()
             ->assertSee('Garcia Systems is where I document my move into AI engineering.')
             ->assertSee("I've spent more than ten years as a back-end engineer working with PHP, Laravel and SQL. I've built clinical-research information systems for NIH contractors, strategic-planning and HR reporting for the Pan American Health Organization, and eCommerce and fulfillment integrations at SellBackYourBook and World of Books. Most recently, I designed benchmark tasks to evaluate AI coding agents. Across all of it, the work has been the same: turning complex relational data into systems people can rely on.", false)
-            ->assertSeeInOrder(['My background', 'Outside of software', 'Say hello'])
+            ->assertSeeInOrder(['My background', 'Education', 'Outside of software', 'Say hello'])
+            ->assertSeeTextInOrder([
+                'My background',
+                'Education',
+                'MS in Computer Science, Christopher Newport University',
+                'BA in Public Policy, William & Mary',
+                "Accepted to William & Mary's MS in Business Analytics program, with a scholarship",
+                'Outside of software',
+            ])
             ->assertSee('I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of the psalms, and Come, Follow Me lessons. I built that site myself in Laravel too, and it\'s where I\'m working toward offering my own piano arrangements.', false)
             ->assertSee('Documenting the transition:')
             ->assertSee('A record of the work:')

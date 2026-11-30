@@ -21,6 +21,13 @@
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">My background</h2>
         <p class="mt-6 text-lg text-slate-300">I've spent more than ten years as a back-end engineer working with PHP, Laravel and SQL. I've built clinical-research information systems for NIH contractors, strategic-planning and HR reporting for the Pan American Health Organization, and eCommerce and fulfillment integrations at SellBackYourBook and World of Books. Most recently, I designed benchmark tasks to evaluate AI coding agents. Across all of it, the work has been the same: turning complex relational data into systems people can rely on. I have a BA in Public Policy from William &amp; Mary and an MS in Computer Science from Christopher Newport University, and I'm bilingual in English and Spanish.</p>
 
+        <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Education</h2>
+        <ul class="mt-6 list-disc space-y-4 pl-6 text-lg text-slate-300 marker:text-cyan-300">
+            <li><strong class="font-semibold text-white">MS in Computer Science</strong>, Christopher Newport University</li>
+            <li><strong class="font-semibold text-white">BA in Public Policy</strong>, William &amp; Mary</li>
+            <li>Accepted to William &amp; Mary's MS in Business Analytics program, with a scholarship</li>
+        </ul>
+
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Outside of software</h2>
         <p class="mt-6 text-lg text-slate-300">I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of the psalms, and Come, Follow Me lessons. I built that site myself in Laravel too, and it's where I'm working toward offering my own piano arrangements.</p>
 
