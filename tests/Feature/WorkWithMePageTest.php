@@ -19,7 +19,8 @@ class WorkWithMePageTest extends TestCase
             ->assertSeeText('Now I bring that same experience to Williamsburg-area businesses: custom software and automation built to the standards of large organizations, at a scale and price that fit a small one.')
             ->assertSeeText('Currently earning certifications in PyTorch and MCP (AI agents). Se habla español.')
             ->assertSeeText('Availability')
-            ->assertSeeText('Weekday evenings and Saturdays, by appointment. Williamsburg area and remote.');
+            ->assertSeeText('Monday–Friday, 10 AM–3 PM, by appointment. Williamsburg area and remote.')
+            ->assertDontSeeText('Weekday evenings and Saturdays');
     }
 
     public function test_service_catalog_lists_every_card_under_its_heading_in_order(): void

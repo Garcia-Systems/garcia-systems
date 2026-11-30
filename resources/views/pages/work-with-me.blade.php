@@ -26,7 +26,7 @@
             <p class="mt-8 text-sm leading-6 text-slate-400">Prices are starting points for typical projects; your final quote is confirmed at the free consultation. 50% deposit to start, the rest on delivery. I take on a few musician projects each season.</p>
 
             <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Availability</h2>
-            <p class="mt-6 text-lg text-slate-300">Weekday evenings and Saturdays, by appointment. Williamsburg area and remote.</p>
+            <p class="mt-6 text-lg text-slate-300">Monday–Friday, 10 AM–3 PM, by appointment. Williamsburg area and remote.</p>
 
             <x-glow-button class="mt-10" :href="route('contact')">Book a free consultation <span aria-hidden="true">→</span></x-glow-button>
         </div>
