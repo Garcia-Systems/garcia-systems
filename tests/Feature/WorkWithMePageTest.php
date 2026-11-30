@@ -109,6 +109,44 @@ class WorkWithMePageTest extends TestCase
         $this->assertStringNotContainsString('mailto:', $html);
     }
 
+    public function test_call_and_text_buttons_sit_next_to_the_consultation_button(): void
+    {
+        $html = $this->get('/work-with-me')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression(
+            '/Book a free consultation.*?<\/a>\s*<a href="tel:\+17575080442"[^>]*class="[^"]*gs-button-secondary[^"]*"[^>]*>\s*Call\s*<\/a>\s*<a href="sms:\+17575080442"[^>]*class="[^"]*gs-button-secondary[^"]*"[^>]*>\s*Text\s*<\/a>/s',
+            $html
+        );
+    }
+
+    public function test_contact_page_has_call_and_text_buttons_above_the_form(): void
+    {
+        $html = $this->get('/contact')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('/<a href="tel:\+17575080442"[^>]*aria-label="Call \(757\) 508-0442"[^>]*>\s*Call\s*<\/a>/', $html);
+        $this->assertMatchesRegularExpression('/<a href="sms:\+17575080442"[^>]*aria-label="Text \(757\) 508-0442"[^>]*>\s*Text\s*<\/a>/', $html);
+        $this->assertLessThan(strpos($html, '<form'), strpos($html, 'href="tel:+17575080442"'));
+    }
+
+    public function test_phone_links_appear_only_on_the_contact_and_work_with_me_pages(): void
+    {
+        foreach (['/contact', '/work-with-me'] as $path) {
+            $html = $this->get($path)->assertOk()->getContent();
+
+            $this->assertSame(1, substr_count($html, 'href="tel:+17575080442"'));
+            $this->assertSame(1, substr_count($html, 'href="sms:+17575080442"'));
+        }
+
+        // The footer shows the number as plain text, not a link.
+        foreach (['/', '/about', '/articles', '/videos'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSeeText('(757) 508-0442')
+                ->assertDontSee('tel:', false)
+                ->assertDontSee('sms:', false);
+        }
+    }
+
     public function test_work_with_me_is_linked_from_the_navigation_and_the_homepage(): void
     {
         $link = 'href="'.route('work-with-me').'"';
@@ -127,7 +165,7 @@ class WorkWithMePageTest extends TestCase
         foreach (['/', '/about', '/work-with-me', '/articles', '/videos', '/contact'] as $path) {
             $this->get($path)
                 ->assertOk()
-                ->assertSeeText('Garcia Systems LLC · Williamsburg, VA · Se habla español')
+                ->assertSeeText('Garcia Systems LLC · Williamsburg, VA · (757) 508-0442 · Se habla español')
                 ->assertSee('lang="es">Se habla español</span>', false)
                 ->assertSee('https://www.linkedin.com/in/netdavid', false)
                 ->assertSee('https://github.com/Garcia-Systems', false)

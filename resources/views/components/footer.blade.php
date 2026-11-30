@@ -53,7 +53,7 @@
 
     <div class="border-t border-cyan-100/10">
         <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm md:flex-row md:items-center md:justify-between">
-            <p class="text-slate-300">Garcia Systems LLC · Williamsburg, VA · <span class="whitespace-nowrap" lang="es">Se habla español</span></p>
+            <p class="text-slate-300">Garcia Systems LLC · Williamsburg, VA · <span class="whitespace-nowrap">{{ config('garcia.phone.display') }}</span> · <span class="whitespace-nowrap" lang="es">Se habla español</span></p>
             <p class="text-slate-500">© {{ date('Y') }} Garcia Systems. All rights reserved.</p>
         </div>
     </div>
