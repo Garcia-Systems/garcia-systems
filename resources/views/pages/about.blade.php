@@ -15,7 +15,7 @@
         <x-where-i-am-now class="mt-6" stacked />
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">What's next</h2>
-        <p class="mt-6 text-lg text-slate-300">This winter I'm working toward certifications in PyTorch and MCP (Model Context Protocol). This site is where I spend most of my time, so expect it to change quickly.</p>
+        <p class="mt-6 text-lg text-slate-300">I'm aiming to finish both certifications this winter. This site is where I spend most of my time, so expect it to change quickly.</p>
         <p class="mt-4 text-sm text-slate-400">Last updated: November 2026</p>
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">My background</h2>
