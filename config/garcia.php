@@ -9,6 +9,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Services (the side business)
+    |--------------------------------------------------------------------------
+    |
+    | Off while the side business is paused. When off, /work-with-me returns
+    | 404 and is dropped from the navigation, footer, sitemap and homepage;
+    | the footer hides the phone; Contact drops the "Business owner?" line,
+    | the Call/Text buttons and the ?service= prefill; and About uses its
+    | job-search wording. Set SERVICES_ENABLED=true to bring it all back.
+    |
+    */
+    'services_enabled' => (bool) env('SERVICES_ENABLED', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Business phone
     |--------------------------------------------------------------------------
     |

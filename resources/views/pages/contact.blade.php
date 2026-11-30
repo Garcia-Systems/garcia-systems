@@ -1,13 +1,17 @@
 <x-layouts.app title="Contact" page-description="Get in touch with David Garcia about software engineering, AI engineering, or anything on Garcia Systems.">
     <section class="mx-auto max-w-3xl px-6 py-16">
         <h1 class="text-4xl font-bold">Contact</h1>
-        <p class="mt-4 text-slate-300"><strong class="font-semibold text-white">Business owner?</strong> Tell me a little about your project and I'll set up a free 30-minute consultation.</p>
+        @if(config('garcia.services_enabled'))
+            <p class="mt-4 text-slate-300"><strong class="font-semibold text-white">Business owner?</strong> Tell me a little about your project and I'll set up a free 30-minute consultation.</p>
+        @endif
         <p class="mt-4 text-slate-300">If you're on a similar path into AI, have a question about one of the articles or videos, or are hiring for an AI engineering role, I'd be glad to hear from you. Messages come straight to me.</p>
 
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-            <p class="text-slate-300">Prefer the phone? <span class="whitespace-nowrap font-semibold text-white">{{ config('garcia.phone.display') }}</span></p>
-            <x-phone-buttons />
-        </div>
+        @if(config('garcia.services_enabled'))
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+                <p class="text-slate-300">Prefer the phone? <span class="whitespace-nowrap font-semibold text-white">{{ config('garcia.phone.display') }}</span></p>
+                <x-phone-buttons />
+            </div>
+        @endif
 
         @if(session('status'))
             <div class="mt-6 rounded border border-emerald-400/40 bg-emerald-500/20 p-4 text-emerald-100" role="status">

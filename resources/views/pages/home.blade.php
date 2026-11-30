@@ -9,7 +9,9 @@
                     <x-glow-button :href="route('articles.index')">Read the articles <span aria-hidden="true">→</span></x-glow-button>
                     <x-glow-button :href="route('videos')" variant="secondary">Watch the videos</x-glow-button>
                 </div>
-                <p class="mt-6 text-slate-300">Need software for your business? <a class="gs-link gs-focus whitespace-nowrap rounded-sm" href="{{ route('work-with-me') }}">Work with me <span aria-hidden="true">→</span></a></p>
+                @if(config('garcia.services_enabled'))
+                    <p class="mt-6 text-slate-300">Need software for your business? <a class="gs-link gs-focus whitespace-nowrap rounded-sm" href="{{ route('work-with-me') }}">Work with me <span aria-hidden="true">→</span></a></p>
+                @endif
             </div>
             <x-journey-visual />
         </div>

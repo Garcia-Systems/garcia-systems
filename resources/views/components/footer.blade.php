@@ -20,7 +20,9 @@
                 @if(config('garcia.features.ai_assessment'))
                     <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('assessment') }}">AI Readiness Assessment</a></li>
                 @endif
-                <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('work-with-me') }}">Work with me</a></li>
+                @if(config('garcia.services_enabled'))
+                    <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('work-with-me') }}">Work with me</a></li>
+                @endif
                 <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('contact') }}">Contact</a></li>
             </ul>
         </nav>
@@ -53,7 +55,7 @@
 
     <div class="border-t border-cyan-100/10">
         <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm md:flex-row md:items-center md:justify-between">
-            <p class="text-slate-300">Garcia Systems LLC · Williamsburg, VA · <span class="whitespace-nowrap">{{ config('garcia.phone.display') }}</span> · <span class="whitespace-nowrap" lang="es">Se habla español</span></p>
+            <p class="text-slate-300">Garcia Systems LLC · Williamsburg, VA · @if(config('garcia.services_enabled'))<span class="whitespace-nowrap">{{ config('garcia.phone.display') }}</span> · @endif<span class="whitespace-nowrap" lang="es">Se habla español</span></p>
             <p class="text-slate-500">© {{ date('Y') }} Garcia Systems. All rights reserved.</p>
         </div>
     </div>

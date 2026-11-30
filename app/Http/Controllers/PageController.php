@@ -66,6 +66,8 @@ class PageController extends Controller
 
     public function workWithMe()
     {
+        abort_unless(config('garcia.services_enabled'), 404);
+
         return view('pages.work-with-me');
     }
 
@@ -178,7 +180,7 @@ class PageController extends Controller
     {
         // "Request this" links on the Work with me page arrive as /contact?service=slug.
         $slug = $request->query('service');
-        $service = is_string($slug) ? collect(config('garcia.services', []))->collapse()->get($slug) : null;
+        $service = config('garcia.services_enabled') && is_string($slug) ? collect(config('garcia.services', []))->collapse()->get($slug) : null;
 
         return view('pages.contact', ['requestedService' => $service]);
     }

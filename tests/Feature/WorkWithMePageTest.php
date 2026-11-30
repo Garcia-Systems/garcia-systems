@@ -9,6 +9,14 @@ class WorkWithMePageTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The side business is paused by default; these tests cover the flag switched on.
+        config(['garcia.services_enabled' => true]);
+    }
+
     public function test_work_with_me_page_renders_the_offer_services_and_availability(): void
     {
         $this->get('/work-with-me')
@@ -96,6 +104,10 @@ class WorkWithMePageTest extends TestCase
         $main = str($this->get('/about')->assertOk()->getContent())->between('<main', '</main>')->toString();
 
         $this->assertStringContainsString('see <a class="gs-link gs-focus rounded-sm" href="'.route('work-with-me').'">Work with me</a>.', $main);
+
+        $this->get('/about')
+            ->assertSeeText("It's mainly where I document my AI journey, and I also take on a small number of projects for local businesses; see Work with me. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
+            ->assertDontSeeText("It's where I document my move into AI engineering.", false);
     }
 
     public function test_consultation_button_links_to_the_contact_form(): void
@@ -145,6 +157,11 @@ class WorkWithMePageTest extends TestCase
                 ->assertDontSee('tel:', false)
                 ->assertDontSee('sms:', false);
         }
+    }
+
+    public function test_sitemap_lists_the_work_with_me_page(): void
+    {
+        $this->get('/sitemap.xml')->assertOk()->assertSee('<loc>'.route('work-with-me').'</loc>', false);
     }
 
     public function test_work_with_me_is_linked_from_the_navigation_and_the_homepage(): void
