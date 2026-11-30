@@ -38,6 +38,7 @@ Route::get('/', [PageController::class,'home'])->name('home');
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 Route::get('/about', [PageController::class,'about'])->name('about');
+Route::get('/work-with-me', [PageController::class,'workWithMe'])->name('work-with-me');
 Route::permanentRedirect('/services', '/');
 Route::get('/articles', [ArticleController::class,'index'])->name('articles.index');
 Route::get('/articles/{article:slug}', [ArticleController::class,'show'])->name('articles.show');

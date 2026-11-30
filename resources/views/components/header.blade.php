@@ -6,6 +6,7 @@
         ...(config('garcia.features.ai_assessment') ? [['label' => 'Assessment', 'route' => 'assessment', 'patterns' => ['assessment*']]] : []),
         ['label' => 'Articles', 'route' => 'articles.index', 'patterns' => ['articles*']],
         ['label' => 'Videos', 'route' => 'videos', 'patterns' => ['videos']],
+        ['label' => 'Work with me', 'route' => 'work-with-me', 'patterns' => ['work-with-me']],
         ['label' => 'Contact', 'route' => 'contact', 'patterns' => ['contact']],
     ];
 

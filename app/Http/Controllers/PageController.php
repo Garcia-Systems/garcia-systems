@@ -64,6 +64,11 @@ class PageController extends Controller
         return view('pages.about');
     }
 
+    public function workWithMe()
+    {
+        return view('pages.work-with-me');
+    }
+
     public function videos()
     {
         // Same page size and paginator as the public articles index.

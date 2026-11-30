@@ -26,5 +26,6 @@
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Say hello</h2>
         <p class="mt-6 text-lg text-slate-300">If you're on a similar path, or you'd like to talk about anything here, write to me through the <a class="gs-link gs-focus rounded-sm" href="{{ route('contact') }}">contact page</a>. And if you're hiring for AI engineering, I'd be glad to hear from you.</p>
+        <p class="mt-4 text-lg text-slate-300">You can also find me on <a class="gs-link gs-focus rounded-sm" href="https://www.linkedin.com/in/netdavid/" target="_blank" rel="noopener noreferrer">LinkedIn</a> and <a class="gs-link gs-focus rounded-sm" href="https://github.com/Garcia-Systems" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
     </section>
 </x-layouts.app>

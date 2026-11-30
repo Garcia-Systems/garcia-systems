@@ -23,6 +23,7 @@ class SitemapController extends Controller
             ['loc' => route('about'), 'lastmod' => null],
             ['loc' => route('articles.index'), 'lastmod' => $latestArticle],
             ['loc' => route('videos'), 'lastmod' => $latestVideo],
+            ['loc' => route('work-with-me'), 'lastmod' => null],
             ['loc' => route('contact'), 'lastmod' => null],
         ]);
 

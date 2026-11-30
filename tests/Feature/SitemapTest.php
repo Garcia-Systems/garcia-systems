@@ -38,6 +38,7 @@ class SitemapTest extends TestCase
             route('about'),
             route('articles.index'),
             route('videos'),
+            route('work-with-me'),
             route('contact'),
             url('/articles/published-note'),
         ], $locations);
