@@ -19,7 +19,7 @@
         <p class="mt-4 text-sm text-slate-400">Last updated: November 2026</p>
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">My background</h2>
-        <p class="mt-6 text-lg text-slate-300">I've spent more than ten years as a back-end engineer working with PHP, Laravel and SQL. I've built clinical-research information systems for NIH contractors, strategic-planning and HR reporting for the Pan American Health Organization, and eCommerce and fulfillment integrations at SellBackYourBook and World of Books. Most recently, I designed benchmark tasks to evaluate AI coding agents. Across all of it, the work has been the same: turning complex relational data into systems people can rely on. I have a BA in Public Policy from William &amp; Mary and an MS in Computer Science from Christopher Newport University, and I'm bilingual in English and Spanish.</p>
+        <p class="mt-6 text-lg text-slate-300">I've spent more than ten years as a back-end engineer working with PHP, Laravel and SQL. I've built clinical-research information systems for NIH contractors, strategic-planning and HR reporting for the Pan American Health Organization, and eCommerce and fulfillment integrations at SellBackYourBook and World of Books. Most recently, I designed benchmark tasks to evaluate AI coding agents. Across all of it, the work has been the same: turning complex relational data into systems people can rely on. I'm bilingual in English and Spanish.</p>
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Education</h2>
         <ul class="mt-6 list-disc space-y-4 pl-6 text-lg text-slate-300 marker:text-cyan-300">

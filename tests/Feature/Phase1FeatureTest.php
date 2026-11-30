@@ -57,8 +57,10 @@ class Phase1FeatureTest extends TestCase
             ->assertSee('Garcia Systems is where I document my move into AI engineering.')
             ->assertSee("I've spent more than ten years as a back-end engineer working with PHP, Laravel and SQL. I've built clinical-research information systems for NIH contractors, strategic-planning and HR reporting for the Pan American Health Organization, and eCommerce and fulfillment integrations at SellBackYourBook and World of Books. Most recently, I designed benchmark tasks to evaluate AI coding agents. Across all of it, the work has been the same: turning complex relational data into systems people can rely on.", false)
             ->assertSeeInOrder(['My background', 'Education', 'Outside of software', 'Say hello'])
+            ->assertDontSeeText('I have a BA in Public Policy')
             ->assertSeeTextInOrder([
                 'My background',
+                "turning complex relational data into systems people can rely on. I'm bilingual in English and Spanish.",
                 'Education',
                 'MS in Computer Science, Christopher Newport University',
                 'BA in Public Policy, minor in Computer Science — William & Mary',
