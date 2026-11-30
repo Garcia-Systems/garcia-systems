@@ -50,7 +50,8 @@ class ServicesPausedTest extends TestCase
         foreach (self::PUBLIC_PAGES as $path) {
             $this->get($path)
                 ->assertOk()
-                ->assertSee('Garcia Systems LLC · Williamsburg, VA</p>', false)
+                ->assertSeeText('Garcia Systems LLC · Williamsburg, VA')
+                ->assertDontSeeText('Williamsburg, VA ·')
                 ->assertDontSee('Se habla español')
                 ->assertDontSee('508-0442')
                 ->assertDontSee('tel:', false)
