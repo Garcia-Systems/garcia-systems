@@ -37,7 +37,8 @@ class PublicPositioningTest extends TestCase
 
         $this->get(route('about'))
             ->assertOk()
-            ->assertSee("It isn't a consulting firm.", false)
+            ->assertDontSee("It isn't a consulting firm.", false)
+            ->assertSeeText("It's mainly where I document my AI journey, and I also take on a small number of projects for local businesses; see Work with me.", false)
             ->assertSee('What this site is for')
             ->assertSee('Where I am now')
             ->assertSee("What's next", false)

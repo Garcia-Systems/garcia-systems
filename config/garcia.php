@@ -29,6 +29,35 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Service catalog
+    |--------------------------------------------------------------------------
+    |
+    | Shown as cards on the Work with me page, grouped by heading. Each key is
+    | the slug used by the card's "Request this" link (/contact?service=slug),
+    | which pre-fills the contact form, so keep slugs stable once published.
+    |
+    */
+    'services' => [
+        'Websites' => [
+            'musician-website' => ['name' => 'Musician website', 'price' => '$750', 'description' => 'Bio, music and video embeds, gig list, contact form, up to 4 pages. For local musicians, bands and music teachers.'],
+            'small-business-website' => ['name' => 'Small business website', 'price' => '$1,500', 'description' => 'Up to 5 pages, mobile-friendly, contact form, basic SEO.'],
+            'booking-or-quote-form' => ['name' => 'Booking or quote form', 'price' => '$75', 'description' => 'Online requests sent to your email.'],
+        ],
+        'Automation' => [
+            'form-to-spreadsheet-automation' => ['name' => 'Form-to-spreadsheet automation', 'price' => '$500', 'description' => 'Web form to Google Sheet, plus email alerts.'],
+            'custom-report-or-dashboard' => ['name' => 'Custom report or dashboard', 'price' => '$900', 'description' => 'Your data on one page, updated automatically.'],
+            'data-cleanup-or-migration' => ['name' => 'Data cleanup or migration', 'price' => 'from $400', 'description' => 'Moving or fixing spreadsheet or database records.'],
+        ],
+        'Support' => [
+            'free-consultation' => ['name' => 'Free consultation', 'price' => '$0', 'description' => '30 minutes to scope your project.'],
+            'quick-fix' => ['name' => 'Quick fix', 'price' => '$75', 'description' => 'Up to 1 hour of fixes or changes.'],
+            'domain-and-email-setup' => ['name' => 'Domain and email setup', 'price' => '$75', 'description' => 'Domain, business email and DNS.'],
+            'monthly-care-plan' => ['name' => 'Monthly care plan', 'price' => '$100/month', 'description' => 'Updates, backups and small changes.'],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | "Where I am now"
     |--------------------------------------------------------------------------
     |

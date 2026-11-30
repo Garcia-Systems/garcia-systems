@@ -1,6 +1,7 @@
 <x-layouts.app title="Contact" page-description="Get in touch with David Garcia about software engineering, AI engineering, or anything on Garcia Systems.">
     <section class="mx-auto max-w-3xl px-6 py-16">
         <h1 class="text-4xl font-bold">Contact</h1>
+        <p class="mt-4 text-slate-300"><strong class="font-semibold text-white">Business owner?</strong> Tell me a little about your project and I'll set up a free 30-minute consultation.</p>
         <p class="mt-4 text-slate-300">If you're on a similar path into AI, have a question about one of the articles or videos, or are hiring for an AI engineering role, I'd be glad to hear from you. Messages come straight to me.</p>
 
         @if(session('status'))
@@ -19,6 +20,13 @@
                         @endforeach
                     </ul>
                 @endif
+            </div>
+        @endif
+
+        @if($requestedService)
+            <div class="mt-6 rounded border border-cyan-300/40 bg-cyan-400/10 p-4 text-cyan-50" data-requested-service>
+                <p class="font-semibold">You're requesting: {{ $requestedService['name'] }} ({{ $requestedService['price'] }})</p>
+                <p class="mt-1 text-sm text-slate-300">I've added it to your message below. Add anything else you'd like me to know.</p>
             </div>
         @endif
 
@@ -41,7 +49,7 @@
                 @error('company')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
             </label>
             <label class="grid gap-2">Message
-                <textarea class="rounded bg-white/10 p-3 @error('message') ring-2 ring-rose-400 @enderror" name="message" rows="6" placeholder="What would you like to talk about?" required>{{ old('message') }}</textarea>
+                <textarea class="rounded bg-white/10 p-3 @error('message') ring-2 ring-rose-400 @enderror" name="message" rows="6" placeholder="What would you like to talk about?" required>{{ old('message', $requestedService ? "I'd like to request: {$requestedService['name']} ({$requestedService['price']}).\n\n" : '') }}</textarea>
                 @error('message')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
             </label>
             @if(config('services.turnstile.site_key'))

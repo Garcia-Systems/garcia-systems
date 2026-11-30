@@ -174,7 +174,14 @@ class PageController extends Controller
             ],
         ]);
     }
-    public function contact() { return view('pages.contact'); }
+    public function contact(Request $request)
+    {
+        // "Request this" links on the Work with me page arrive as /contact?service=slug.
+        $slug = $request->query('service');
+        $service = is_string($slug) ? collect(config('garcia.services', []))->collapse()->get($slug) : null;
+
+        return view('pages.contact', ['requestedService' => $service]);
+    }
     public function submitContact(Request $request, TurnstileVerifier $turnstile)
     {
         // Give bots the normal success response without allowing any submission side effects.
