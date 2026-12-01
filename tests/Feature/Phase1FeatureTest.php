@@ -67,7 +67,10 @@ class Phase1FeatureTest extends TestCase
                 "Accepted to William & Mary's MS in Business Analytics program, with a scholarship",
                 'Outside of software',
             ])
-            ->assertSee('I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of public-domain hymns, and Come, Follow Me lessons. I built that site myself in Laravel too, and it\'s where I\'m working toward offering my own piano arrangements.', false)
+            ->assertSee('I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of public-domain hymns, and Come, Follow Me lessons. It\'s the same idea in music: I\'m working toward selling my own piano arrangements, and the articles there build toward that goal.', false)
+            ->assertSeeInOrder(['What this site is for', "Where it's heading", 'Where I am now'], false)
+            ->assertSee("My goal is to sell software specifications: carefully written build documents you can hand to an AI coding agent to produce working software, the way a pianist uses sheet music to give a performance. I build each one myself first, show the working result, and include acceptance tests so you can confirm your version works. The articles here are steps toward that goal: how I write specifications, what I learn building from them, and the specifications themselves as they're ready.", false)
+            ->assertSee("And if you're hiring for AI engineering, I'd be glad to hear from you.", false)
             ->assertSee('Documenting the transition:')
             ->assertSee('A record of the work:')
             ->assertSee('href="'.route('contact').'"', false);
