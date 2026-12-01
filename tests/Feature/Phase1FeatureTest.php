@@ -67,7 +67,7 @@ class Phase1FeatureTest extends TestCase
                 "Accepted to William & Mary's MS in Business Analytics program, with a scholarship",
                 'Outside of software',
             ])
-            ->assertSee('I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of the psalms, and Come, Follow Me lessons. I built that site myself in Laravel too, and it\'s where I\'m working toward offering my own piano arrangements.', false)
+            ->assertSee('I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of public-domain hymns, and Come, Follow Me lessons. I built that site myself in Laravel too, and it\'s where I\'m working toward offering my own piano arrangements.', false)
             ->assertSee('Documenting the transition:')
             ->assertSee('A record of the work:')
             ->assertSee('href="'.route('contact').'"', false);

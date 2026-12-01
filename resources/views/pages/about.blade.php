@@ -29,7 +29,7 @@
         </ul>
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Outside of software</h2>
-        <p class="mt-6 text-lg text-slate-300">I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of the psalms, and Come, Follow Me lessons. I built that site myself in Laravel too, and it's where I'm working toward offering my own piano arrangements.</p>
+        <p class="mt-6 text-lg text-slate-300">I also run <a class="gs-link gs-focus rounded-sm" href="https://dalgarsom.com" target="_blank" rel="noopener noreferrer">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of public-domain hymns, and Come, Follow Me lessons. I built that site myself in Laravel too, and it's where I'm working toward offering my own piano arrangements.</p>
 
         <h2 class="mt-14 text-2xl font-bold text-white md:text-3xl">Say hello</h2>
         <p class="mt-6 text-lg text-slate-300">If you're on a similar path, or you'd like to talk about anything here, write to me through the <a class="gs-link gs-focus rounded-sm" href="{{ route('contact') }}">contact page</a>. And if you're hiring for AI engineering, I'd be glad to hear from you.</p>
