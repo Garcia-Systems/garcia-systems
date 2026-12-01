@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AboutPage;
 use App\Models\Article;
 use App\Models\Assessment;
 use App\Models\AssessmentQuestion;
@@ -61,7 +62,7 @@ class PageController extends Controller
 
     public function about()
     {
-        return view('pages.about');
+        return view('pages.about', ['page' => AboutPage::current()]);
     }
 
     public function workWithMe()

@@ -78,11 +78,11 @@ class ServicesPausedTest extends TestCase
             ->assertDontSee('like to request:');
     }
 
-    public function test_about_page_uses_the_job_search_wording(): void
+    public function test_about_page_does_not_mention_services(): void
     {
         $this->get('/about')
             ->assertOk()
-            ->assertSeeText("Garcia Systems is where I document my move into AI engineering. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
+            ->assertSeeText('Documenting my move into AI engineering, and selling the software specifications I write along the way.')
             ->assertDontSeeText('where I share my interest in software engineering')
             ->assertDontSeeText('a small number of projects for local businesses');
     }

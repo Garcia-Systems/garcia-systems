@@ -99,18 +99,6 @@ class WorkWithMePageTest extends TestCase
             ], false);
     }
 
-    public function test_about_page_links_work_with_me_in_its_intro(): void
-    {
-        $main = str($this->get('/about')->assertOk()->getContent())->between('<main', '</main>')->toString();
-
-        $this->assertStringContainsString('see <a class="gs-link gs-focus rounded-sm" href="'.route('work-with-me').'">Work with me</a>.', $main);
-
-        $this->get('/about')
-            ->assertSeeText("It's mainly where I document my AI journey, and I also take on a small number of projects for local businesses; see Work with me. I'm David Garcia, a software engineer in Williamsburg, Virginia.", false)
-            ->assertSeeText("Garcia Systems is where I share my interest in software engineering. It's mainly where I document my AI journey", false)
-            ->assertDontSeeText('where I document my move into AI engineering');
-    }
-
     public function test_consultation_button_links_to_the_contact_form(): void
     {
         $html = $this->get(route('work-with-me'))->assertOk()->getContent();
@@ -169,9 +157,10 @@ class WorkWithMePageTest extends TestCase
     {
         $link = 'href="'.route('work-with-me').'"';
 
-        // Desktop nav, mobile nav, footer nav, plus each page's own link.
+        // Desktop nav, mobile nav, footer nav, plus the homepage's own link.
         $this->assertSame(4, substr_count($this->get('/')->assertOk()->assertSee('Need software for your business?')->getContent(), $link));
-        $this->assertSame(4, substr_count($this->get('/about')->assertOk()->getContent(), $link));
+        // The About page's text is edited in the admin, so it only carries the navigation links.
+        $this->assertSame(3, substr_count($this->get('/about')->assertOk()->getContent(), $link));
 
         $this->get('/work-with-me')
             ->assertOk()

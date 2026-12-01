@@ -11,6 +11,7 @@
                     <a class="rounded-full px-3 py-2 text-slate-300 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('admin.'.$route.'.index') }}">{{ $label }}</a>
                 @endforeach
                 <a class="rounded-full px-3 py-2 text-slate-300 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('admin.atlas.index', 'industries') }}">Atlas</a>
+                <a class="rounded-full px-3 py-2 text-slate-300 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('admin.about.edit') }}">About page</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="rounded-full px-3 py-2 text-slate-300 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Log out</button>

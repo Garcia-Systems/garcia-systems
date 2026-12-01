@@ -2,6 +2,7 @@
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AtlasDetailController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\Admin\AboutPageController as AdminAboutPageController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\AtlasController as AdminAtlasController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
@@ -27,6 +28,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('videos', AdminVideoController::class)->except(['show']);
     Route::resource('categories', AdminCategoryController::class)->except(['show', 'create']);
     Route::resource('tags', AdminTagController::class)->except(['show', 'create']);
+    Route::get('/about', [AdminAboutPageController::class, 'edit'])->name('about.edit');
+    Route::put('/about', [AdminAboutPageController::class, 'update'])->name('about.update');
     Route::get('/atlas/{resource}', [AdminAtlasController::class, 'index'])->name('atlas.index');
     Route::get('/atlas/{resource}/create', [AdminAtlasController::class, 'create'])->name('atlas.create');
     Route::post('/atlas/{resource}', [AdminAtlasController::class, 'store'])->name('atlas.store');
