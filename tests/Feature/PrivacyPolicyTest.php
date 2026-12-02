@@ -37,7 +37,8 @@ class PrivacyPolicyTest extends TestCase
             ->assertDontSeeText('Resend')
             ->assertDontSeeText('An email delivery service')
             ->assertSeeText('There are no visitor accounts')
-            ->assertSeeText('does not use advertising trackers or analytics tools')
+            ->assertSeeText('does not use advertising trackers, and I do not sell or rent your information')
+            ->assertSeeText('The site uses Cloudflare Web Analytics to count visits. It sets no cookies and collects no personal data.')
             ->assertSeeText('To have a message deleted');
     }
 

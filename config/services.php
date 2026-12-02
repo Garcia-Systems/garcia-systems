@@ -45,4 +45,8 @@ return [
         'site_key' => env('TURNSTILE_SITE_KEY'),
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
     ],
+
+    'cloudflare' => [
+        'analytics_token' => env('CLOUDFLARE_ANALYTICS_TOKEN'),
+    ],
 ];

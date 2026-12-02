@@ -61,5 +61,8 @@
         <main id="main-content">{{ $slot }}</main>
 
         <x-footer />
+        @if (config('services.cloudflare.analytics_token') && app()->isProduction() && ! request()->is('admin', 'admin/*', 'login'))
+            <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "{{ config('services.cloudflare.analytics_token') }}"}'></script>
+        @endif
     </body>
 </html>

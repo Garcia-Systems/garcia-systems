@@ -19,7 +19,8 @@
                 @endif
                 <li><strong>Technical data:</strong> like most websites, the hosting and network providers record IP addresses and request details in their logs. When the site sends an email about your message, your email address is written to the site's own log.</li>
             </ul>
-            <p>There are no visitor accounts: the only login is my own. The site does not use advertising trackers or analytics tools, and I do not sell or rent your information.</p>
+            <p>There are no visitor accounts: the only login is my own. The site does not use advertising trackers, and I do not sell or rent your information.</p>
+            <p>The site uses Cloudflare Web Analytics to count visits. It sets no cookies and collects no personal data.</p>
 
             <h2>How it is used</h2>
             <p>To read and answer your message, to keep spam out, and to keep the site secure. When you send a message, the site emails it to me and emails a confirmation to the address you gave, with a copy of your subject and message.</p>
