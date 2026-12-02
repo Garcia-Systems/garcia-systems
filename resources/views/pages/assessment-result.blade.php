@@ -66,9 +66,9 @@
         </div>
 
         <x-card class="mt-8 border-cyan-400/30 bg-cyan-400/10">
-            <h2 class="text-2xl font-semibold">Suggested Garcia Systems support</h2>
-            <p class="mt-3 text-slate-200">{{ $assessment->service_cta ?: $result['service_cta'] }}</p>
-            <a class="mt-5 inline-block text-cyan-300" href="{{ route('contact') }}">Contact Garcia Systems →</a>
+            <h2 class="text-2xl font-semibold">Questions about your result?</h2>
+            <p class="mt-3 text-slate-200">If you want to talk through your score or the next steps, I'd be glad to hear from you.</p>
+            <a class="mt-5 inline-block text-cyan-300" href="{{ route('contact') }}">Contact →</a>
         </x-card>
     </section>
 </x-layouts.app>

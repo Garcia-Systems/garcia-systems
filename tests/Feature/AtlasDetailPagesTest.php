@@ -115,6 +115,25 @@ class AtlasDetailPagesTest extends TestCase
             ->assertSee(route('atlas.capabilities.show', $capability->slug), false);
     }
 
+    public function test_atlas_pages_carry_no_consulting_pitch(): void
+    {
+        config(['garcia.features.opportunity_atlas' => true]);
+
+        ['workflow' => $workflow] = $this->atlasGraph();
+
+        $this->get(route('atlas'))
+            ->assertOk()
+            ->assertSee('not claims of paid client experience')
+            ->assertDontSee('Associated Services')
+            ->assertDontSee('Technical Liaison Services')
+            ->assertDontSee('Garcia Systems method');
+
+        $this->get(route('atlas.workflows.show', $workflow->slug))
+            ->assertOk()
+            ->assertSee('href="'.route('contact').'" class="rounded-full bg-cyan-400 px-5 py-2 font-semibold text-slate-950">Contact</a>', false)
+            ->assertDontSee('Discuss this opportunity');
+    }
+
     private function atlasGraph(): array
     {
         $industry = Industry::create(['name' => 'Healthcare', 'slug' => 'healthcare', 'description' => 'Care delivery teams.']);

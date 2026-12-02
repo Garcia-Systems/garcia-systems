@@ -28,7 +28,7 @@
             <h1 class="mt-3 text-4xl font-bold tracking-tight md:text-6xl">{{ $record->name }}</h1>
             <p class="mt-5 max-w-3xl text-lg text-slate-300">{{ $record->description ?: 'No description has been added for this atlas record yet.' }}</p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('contact') }}" class="rounded-full bg-cyan-400 px-5 py-2 font-semibold text-slate-950">Discuss this opportunity</a>
+                <a href="{{ route('contact') }}" class="rounded-full bg-cyan-400 px-5 py-2 font-semibold text-slate-950">Contact</a>
                 <a href="{{ route('atlas') }}" class="rounded-full border border-white/15 px-5 py-2 font-semibold text-slate-100">Back to Atlas</a>
             </div>
         </div>

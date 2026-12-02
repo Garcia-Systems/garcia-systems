@@ -23,7 +23,7 @@ class ContactSubmissionReceived extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('We received your Garcia Systems inquiry')
+            ->subject('I received your message')
             ->replyTo(config('mail.from.address'), config('mail.from.name'))
             ->view('mail.leads.contact-confirmation', [
                 'submission' => $this->submission,

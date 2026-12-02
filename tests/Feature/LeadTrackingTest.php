@@ -157,7 +157,9 @@ class LeadTrackingTest extends TestCase
         $visitorMail = $visitorNotification->toMail($visitorNotifiable);
         $visitorHtml = view($visitorMail->view, $visitorMail->viewData)->render();
 
-        $this->assertSame('We received your Garcia Systems inquiry', $visitorMail->subject);
+        $this->assertSame('I received your message', $visitorMail->subject);
+        $this->assertStringContainsString('Thanks for reaching out. I received your message and will reply as soon as I can.', $visitorHtml);
+        $this->assertStringNotContainsString('We typically respond', $visitorHtml);
         $this->assertSame('hello@example.test', data_get($visitorMail->replyTo, '0.0'));
         $this->assertSame('Garcia Systems', data_get($visitorMail->replyTo, '0.1'));
         $this->assertNotSame(config('mail.lead_notification_email'), data_get($visitorMail->replyTo, '0.0'));

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>We received your Garcia Systems inquiry</title>
+    <title>I received your message</title>
 </head>
 <body style="margin:0;background:#f6f7fb;color:#172033;font-family:Arial,Helvetica,sans-serif;line-height:1.5;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f6f7fb;padding:24px 12px;">
@@ -13,13 +13,12 @@
                     <tr>
                         <td style="background:#0f172a;color:#ffffff;padding:28px 32px;">
                             <p style="margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#cbd5e1;">Garcia Systems</p>
-                            <h1 style="margin:0;font-size:26px;line-height:1.2;">Thanks, {{ $displayName }} — we received your inquiry.</h1>
+                            <h1 style="margin:0;font-size:26px;line-height:1.2;">Thanks, {{ $displayName }} — I received your message.</h1>
                         </td>
                     </tr>
                     <tr>
                         <td style="padding:28px 32px;">
-                            <p style="margin:0 0 16px;">Thanks for reaching out to Garcia Systems. This confirms that your message was received.</p>
-                            <p style="margin:0 0 24px;"><strong>We typically respond within 1–2 business days.</strong></p>
+                            <p style="margin:0 0 24px;">Thanks for reaching out. I received your message and will reply as soon as I can.</p>
 
                             <h2 style="margin:0 0 12px;font-size:18px;">Your submission summary</h2>
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">

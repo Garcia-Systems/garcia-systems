@@ -2,9 +2,9 @@
     <section class="mx-auto max-w-6xl px-6 py-16">
         <p class="font-semibold text-cyan-300">Opportunity Atlas</p>
         <h1 class="mt-4 text-4xl font-bold tracking-tight md:text-6xl">Applied Systems Labs for tracing work into implementation decisions.</h1>
-        <p class="mt-5 max-w-3xl text-lg text-slate-300">These executable case studies exercise the Garcia Systems method across varied operating environments. They are explorations—not claims of paid client experience. Use the filters to follow workflows, friction, business questions, and possible solution patterns.</p>
+        <p class="mt-5 max-w-3xl text-lg text-slate-300">These executable case studies exercise my method across varied operating environments. They are explorations—not claims of paid client experience. Use the filters to follow workflows, friction, business questions, and possible solution patterns.</p>
 
-        <div class="mt-8 grid gap-3 md:grid-cols-7">
+        <div class="mt-8 grid gap-3 md:grid-cols-6">
             @foreach($summary as $label => $count)
                 <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
                     <div class="text-2xl font-bold text-cyan-200">{{ $count }}</div>
@@ -108,10 +108,9 @@
                             @endforeach
                         </div>
 
-                        <div class="mt-5 grid gap-3 text-sm md:grid-cols-3">
+                        <div class="mt-5 grid gap-3 text-sm md:grid-cols-2">
                             <div class="rounded-2xl bg-white/5 p-4"><strong>Associated Articles ({{ $articles->count() }})</strong><p class="mt-2 text-slate-300">{{ $articles->pluck('title')->take(2)->join(', ') ?: 'None published yet' }}</p></div>
                             <div class="rounded-2xl bg-white/5 p-4"><strong>Associated Videos ({{ $videos->count() }})</strong><p class="mt-2 text-slate-300">{{ $videos->pluck('title')->take(2)->join(', ') ?: 'None published yet' }}</p></div>
-                            <div class="rounded-2xl bg-white/5 p-4"><strong>Associated Services ({{ $services->count() }})</strong><p class="mt-2 text-slate-300">{{ $services->take(2)->join(', ') }}</p></div>
                         </div>
                     </x-card>
                 @endforeach

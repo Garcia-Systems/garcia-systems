@@ -154,14 +154,6 @@ class PageController extends Controller
 
         $articles = Article::published()->latest('published_at')->get();
         $videos = Video::published()->newestFirst()->get();
-        $services = collect([
-            'Product Discovery',
-            'Solutions Engineering',
-            'Workflow Modernization',
-            'Technical Liaison Services',
-            'AI Opportunity Assessment',
-            'Product Execution Support',
-        ]);
 
         return view('pages.atlas', [
             'workflows' => $workflows,
@@ -178,7 +170,6 @@ class PageController extends Controller
             ],
             'articles' => $articles,
             'videos' => $videos,
-            'services' => $services,
             'summary' => [
                 'workflows' => $workflows->count(),
                 'friction_points' => $workflows->pluck('frictionPoints')->flatten()->count(),
@@ -186,7 +177,6 @@ class PageController extends Controller
                 'capabilities' => $workflows->pluck('frictionPoints')->flatten()->pluck('solutionPatterns')->flatten()->pluck('capabilities')->flatten()->unique('id')->count(),
                 'articles' => $articles->count(),
                 'videos' => $videos->count(),
-                'services' => $services->count(),
             ],
         ]);
     }
@@ -450,25 +440,25 @@ class PageController extends Controller
                 'summary' => 'Your team is still forming the operating foundation needed for useful AI or automation work.',
                 'risks' => ['Unclear workflows can create automation around the wrong steps.', 'Inconsistent data may limit trustworthy outputs.'],
                 'next_steps' => ['Document one priority workflow from trigger to outcome.', 'Identify the data, owner, and decision points that support that workflow.'],
-                'service_cta' => 'Start with an AI Opportunity Assessment to clarify the best first use case.',
+                'service_cta' => 'Clarify the best first use case before choosing tools.',
             ],
             'Emerging' => [
                 'summary' => 'You have useful foundations, but a pilot will need tighter scope, ownership, and data checks.',
                 'risks' => ['A broad pilot could dilute momentum.', 'Unresolved ownership gaps may slow implementation.'],
                 'next_steps' => ['Pick one workflow with visible friction and measurable impact.', 'Confirm stakeholders, data sources, and success metrics before selecting tools.'],
-                'service_cta' => 'Use Garcia Systems workflow modernization to turn readiness into a focused pilot plan.',
+                'service_cta' => 'Turn readiness into a focused pilot plan for one workflow.',
             ],
             'Ready' => [
                 'summary' => 'You appear ready to prioritize a focused pilot with clear success metrics and operating support.',
                 'risks' => ['Teams may still overbuild if the pilot is not constrained.', 'Change management can lag behind technical execution.'],
                 'next_steps' => ['Define a 30- to 60-day pilot with a narrow workflow and adoption metric.', 'Create a lightweight implementation backlog and measurement plan.'],
-                'service_cta' => 'Bring in Garcia Systems product discovery to shape and validate the pilot.',
+                'service_cta' => 'Shape and validate the pilot before building it out.',
             ],
             'Advanced' => [
                 'summary' => 'Your foundation supports more systematic AI and automation execution across priority workflows.',
                 'risks' => ['Multiple opportunities may compete without a clear portfolio view.', 'Governance and measurement need to keep pace with delivery.'],
                 'next_steps' => ['Rank opportunities by value, feasibility, and risk.', 'Establish reusable delivery patterns for data, workflow, and stakeholder review.'],
-                'service_cta' => 'Partner with Garcia Systems on solutions engineering and product execution support.',
+                'service_cta' => 'Prioritize the opportunities and keep delivery patterns reusable.',
             ],
         ];
 
