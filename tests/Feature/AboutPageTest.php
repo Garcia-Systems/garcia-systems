@@ -125,6 +125,48 @@ class AboutPageTest extends TestCase
             ->assertDontSee(self::INTRO);
     }
 
+    public function test_body_saved_with_crlf_line_endings_still_shows_the_where_i_am_now_cards(): void
+    {
+        // Browsers submit textarea values with CRLF line endings.
+        $this->actingAs(User::factory()->create())
+            ->put('/admin/about', [
+                'title' => 'About',
+                'intro' => "Line one.\r\nLine two.",
+                'body' => "First paragraph.\r\n\r\n## Where I am now\r\n\r\n  [[where-i-am-now]] \t\r\n\r\n## What's next\r\n\r\nAfter the cards.",
+            ])
+            ->assertRedirect(route('admin.about.edit'));
+
+        $page = AboutPage::current();
+        $this->assertStringNotContainsString("\r", $page->body);
+        $this->assertStringNotContainsString("\r", $page->intro);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertDontSee(AboutPage::WHERE_I_AM_NOW_TOKEN, false)
+            ->assertSeeInOrder([
+                '<h2>Where I am now</h2>',
+                '<ul class="grid gap-4 mt-6">',
+                'Python Machine Learning',
+                'PyTorch certification',
+                'AI Agents with MCP',
+                "<h2>What's next</h2>",
+                '<p>After the cards.</p>',
+            ], false);
+    }
+
+    public function test_content_already_stored_with_crlf_line_endings_renders_the_cards(): void
+    {
+        // Rows saved before line endings were normalized on save.
+        \Illuminate\Support\Facades\DB::table('about_pages')->update([
+            'body' => "Intro paragraph.\r\n\r\n## Where I am now\r\n\r\n[[where-i-am-now]]\r\n\r\nAfter the cards.\r\n",
+        ]);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertDontSee(AboutPage::WHERE_I_AM_NOW_TOKEN, false)
+            ->assertSeeInOrder(['<h2>Where I am now</h2>', '<ul class="grid gap-4 mt-6">', 'Python Machine Learning', '<p>After the cards.</p>'], false);
+    }
+
     public function test_seo_fields_fall_back_to_the_title_and_intro(): void
     {
         AboutPage::current()->update(['seo_title' => null, 'seo_description' => null]);

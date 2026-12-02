@@ -16,6 +16,24 @@ class AboutPage extends Model
 
     protected $fillable = ['title', 'intro', 'body', 'seo_title', 'seo_description'];
 
+    /**
+     * Browsers submit textarea values with CRLF line endings; store LF only.
+     */
+    public function setIntroAttribute(?string $value): void
+    {
+        $this->attributes['intro'] = self::normalizeLineEndings((string) $value);
+    }
+
+    public function setBodyAttribute(?string $value): void
+    {
+        $this->attributes['body'] = self::normalizeLineEndings((string) $value);
+    }
+
+    public static function normalizeLineEndings(string $value): string
+    {
+        return str_replace(["\r\n", "\r"], "\n", $value);
+    }
+
     public static function current(): self
     {
         return static::query()->oldest('id')->first()
@@ -30,7 +48,8 @@ class AboutPage extends Model
      */
     public function bodySegments(): array
     {
-        $parts = preg_split('/^[ \t]*'.preg_quote(self::WHERE_I_AM_NOW_TOKEN, '/').'[ \t]*$/m', (string) $this->body);
+        // Normalized here as well as on save, so content saved with CRLF before the fix still renders.
+        $parts = preg_split('/^\h*'.preg_quote(self::WHERE_I_AM_NOW_TOKEN, '/').'\h*$/mu', self::normalizeLineEndings((string) $this->body));
         $segments = [];
 
         foreach ($parts as $index => $markdown) {
