@@ -73,17 +73,12 @@
         <div class="rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-8 md:flex md:items-center md:justify-between md:gap-8">
             <div>
                 <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Next step</p>
-                <h2 class="mt-3 text-3xl font-bold">Need help implementing ideas like these?</h2>
-                <p class="mt-3 max-w-2xl text-slate-300">Garcia Systems helps teams assess opportunities, clarify workflows, and turn operational friction into practical products, systems, and AI-ready improvements.</p>
+                <h2 class="mt-3 text-3xl font-bold">Follow along</h2>
+                <p class="mt-3 max-w-2xl text-slate-300">I'm documenting my move into AI engineering and the software specifications I write along the way. If you're hiring, or want to talk about an article, I'd be glad to hear from you.</p>
             </div>
             <div class="mt-6 flex flex-wrap gap-3 md:mt-0 md:justify-end">
-                @if(config('garcia.features.opportunity_atlas'))
-                    <a class="rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950" href="{{ route('atlas') }}">Explore the Opportunity Atlas</a>
-                @endif
-                @if(config('garcia.features.ai_assessment'))
-                    <a class="rounded-2xl border border-white/15 px-5 py-3 font-semibold text-white" href="{{ route('assessment') }}">Discuss the business question</a>
-                @endif
-                <a class="rounded-2xl border border-white/15 px-5 py-3 font-semibold text-white" href="{{ route('contact') }}">Contact Garcia Systems</a>
+                <a class="rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950" href="{{ route('weekly-updates') }}">Watch the weekly updates</a>
+                <a class="rounded-2xl border border-white/15 px-5 py-3 font-semibold text-white" href="{{ route('contact') }}">Contact</a>
             </div>
         </div>
     </section>
