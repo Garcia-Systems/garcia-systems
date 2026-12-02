@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Lead;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -62,5 +63,20 @@ class LeadController extends Controller
         $lead->update($data);
 
         return redirect()->route('admin.leads.show', $lead)->with('status', 'Lead updated.');
+    }
+
+    /**
+     * Permanently deletes the lead with its contact messages and assessments
+     * (the privacy policy promises this on request). There is no archive.
+     */
+    public function destroy(Lead $lead): RedirectResponse
+    {
+        DB::transaction(function () use ($lead) {
+            $lead->contactSubmissions()->delete();
+            $lead->assessments()->get()->each->delete(); // answers go with each assessment
+            $lead->delete();
+        });
+
+        return redirect()->route('admin.leads.index')->with('status', 'Lead deleted, with its messages and assessments.');
     }
 }

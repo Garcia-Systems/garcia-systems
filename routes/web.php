@@ -19,7 +19,7 @@ Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', AdminDashboardController::class)->name('index');
-    Route::resource('leads', AdminLeadController::class)->only(['index', 'show', 'update']);
+    Route::resource('leads', AdminLeadController::class)->only(['index', 'show', 'update', 'destroy']);
     Route::patch('/articles/{article}/publish', [AdminArticleController::class, 'togglePublish'])->name('articles.publish');
     Route::patch('/articles/{article}/restore', [AdminArticleController::class, 'restore'])->name('articles.restore');
     Route::resource('articles', AdminArticleController::class)->except(['show']);
