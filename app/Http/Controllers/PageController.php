@@ -82,6 +82,19 @@ class PageController extends Controller
         return view('pages.videos', ['videos' => $videos]);
     }
 
+    public function videoSeries(Request $request)
+    {
+        $slug = $request->route()->getName();
+        $series = config('garcia.video_series.'.$slug);
+        abort_unless($series, 404);
+
+        $videos = Video::published()->inSeries($slug)->newestFirst()->paginate(9)->withQueryString();
+
+        abort_if($videos->currentPage() > $videos->lastPage(), 404);
+
+        return view('pages.video-series', ['slug' => $slug, 'series' => $series, 'videos' => $videos]);
+    }
+
     public function atlas(Request $request)
     {
         abort_unless(config('garcia.features.opportunity_atlas'), 404);

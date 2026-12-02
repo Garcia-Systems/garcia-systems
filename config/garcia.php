@@ -87,6 +87,37 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Video series
+    |--------------------------------------------------------------------------
+    |
+    | The three video sections. Each key is the page's URL and route name, and
+    | the value stored in a video's "series" field (set in the admin video
+    | form). The order here is the order in the navigation.
+    |
+    */
+    'video_series' => [
+        'laravel-updates' => [
+            'title' => 'Laravel Updates',
+            'intro' => 'Each week I recap the Laravel news I follow.',
+            'seo_title' => 'Laravel Updates: weekly Laravel news recaps',
+            'seo_description' => 'Weekly video recaps of the Laravel news I follow: new framework releases, packages and tools, by David Garcia.',
+        ],
+        'the-batch' => [
+            'title' => 'The Batch',
+            'intro' => "Each week I recap The Batch, DeepLearning.AI's newsletter on AI news.",
+            'seo_title' => 'The Batch: weekly AI news recaps',
+            'seo_description' => "Weekly video recaps of The Batch, DeepLearning.AI's newsletter on AI news, by David Garcia.",
+        ],
+        'weekly-updates' => [
+            'title' => 'Weekly Updates',
+            'intro' => "What I studied this week on my way to AI certifications, and the software I'd build with it.",
+            'seo_title' => 'Weekly Updates: what I studied this week',
+            'seo_description' => "Weekly video updates on what I studied on my way to AI certifications (machine learning, PyTorch and MCP) and the software I'd build with it.",
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | "Where I am now"
     |--------------------------------------------------------------------------
     |

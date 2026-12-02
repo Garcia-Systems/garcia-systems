@@ -1,13 +1,13 @@
 @php
+    // The three video series (config/garcia.php), then Articles and About. Home is the logo;
+    // All videos and Contact are in the footer. The flagged pages are off in production.
     $navItems = [
-        ['label' => 'Home', 'route' => 'home', 'patterns' => ['home']],
+        ...collect(config('garcia.video_series', []))->map(fn ($series, $slug) => ['label' => $series['title'], 'route' => $slug, 'patterns' => [$slug]])->values()->all(),
+        ['label' => 'Articles', 'route' => 'articles.index', 'patterns' => ['articles*']],
         ['label' => 'About', 'route' => 'about', 'patterns' => ['about']],
         ...(config('garcia.features.opportunity_atlas') ? [['label' => 'Atlas', 'route' => 'atlas', 'patterns' => ['atlas*']]] : []),
         ...(config('garcia.features.ai_assessment') ? [['label' => 'Assessment', 'route' => 'assessment', 'patterns' => ['assessment*']]] : []),
-        ['label' => 'Articles', 'route' => 'articles.index', 'patterns' => ['articles*']],
-        ['label' => 'Videos', 'route' => 'videos', 'patterns' => ['videos']],
         ...(config('garcia.services_enabled') ? [['label' => 'Work with me', 'route' => 'work-with-me', 'patterns' => ['work-with-me']]] : []),
-        ['label' => 'Contact', 'route' => 'contact', 'patterns' => ['contact']],
     ];
 
     if (auth()->check()) {
@@ -35,7 +35,7 @@
                 @php($isActive = request()->routeIs(...$item['patterns']))
                 <a
                     href="{{ route($item['route']) }}"
-                    class="{{ $item['route'] === 'contact' ? 'gs-button gs-button-primary ml-2 min-h-0 px-4 py-2 text-sm' : $baseLink.' '.($isActive ? $activeLink : $inactiveLink) }}"
+                    class="{{ $baseLink }} {{ $isActive ? $activeLink : $inactiveLink }}"
                     @if($isActive) aria-current="page" @endif
                 >
                     {{ $item['label'] }}

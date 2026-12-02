@@ -14,6 +14,7 @@ class Video extends Model
     protected $fillable = [
         'title',
         'slug',
+        'series',
         'url',
         'thumbnail_url',
         'description',
@@ -88,6 +89,22 @@ class Video extends Model
         return $query
             ->orderByRaw('COALESCE(published_on, created_at) DESC')
             ->orderByDesc('id');
+    }
+
+    /** The series slugs and their titles, in navigation order (config/garcia.php). */
+    public static function seriesOptions(): array
+    {
+        return collect(config('garcia.video_series', []))->map(fn (array $series) => $series['title'])->all();
+    }
+
+    public function getSeriesTitleAttribute(): ?string
+    {
+        return self::seriesOptions()[$this->series] ?? null;
+    }
+
+    public function scopeInSeries(Builder $query, string $series): Builder
+    {
+        return $query->where('series', $series);
     }
 
     public function scopePublished(Builder $query): Builder

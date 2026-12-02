@@ -38,6 +38,9 @@ class SitemapTest extends TestCase
             route('about'),
             route('articles.index'),
             route('videos'),
+            route('laravel-updates'),
+            route('the-batch'),
+            route('weekly-updates'),
             route('contact'),
             url('/articles/published-note'),
         ], $locations);

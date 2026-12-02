@@ -11,9 +11,12 @@
             <h2 class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-200">Navigate</h2>
             <ul class="mt-4 space-y-3 text-sm text-slate-400">
                 <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('home') }}">Home</a></li>
-                <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('about') }}">About</a></li>
+                @foreach(config('garcia.video_series', []) as $slug => $series)
+                    <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route($slug) }}">{{ $series['title'] }}</a></li>
+                @endforeach
                 <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('articles.index') }}">Articles</a></li>
-                <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('videos') }}">Videos</a></li>
+                <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('about') }}">About</a></li>
+                <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('videos') }}">All videos</a></li>
                 @if(config('garcia.features.opportunity_atlas'))
                     <li><a class="hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="{{ route('atlas') }}">Opportunity Atlas</a></li>
                 @endif

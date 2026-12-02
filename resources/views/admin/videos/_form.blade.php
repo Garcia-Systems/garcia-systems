@@ -3,6 +3,7 @@
 <div class="grid gap-4">
     <label>Title<input class="{{ $inputClass }}" name="title" value="{{ old('title',$video->title) }}" required></label>
     <label>Slug<input class="{{ $inputClass }}" name="slug" value="{{ old('slug',$video->slug) }}"></label>
+    <label>Series<select class="{{ $inputClass }}" name="series"><option value="">None (only on the All videos page)</option>@foreach($seriesOptions as $value => $label)<option value="{{ $value }}" @selected(old('series',$video->series)===$value)>{{ $label }}</option>@endforeach</select><span class="mt-1 block text-sm text-slate-400">Which of the three video pages this video appears on.</span></label>
     <label>YouTube URL<input class="{{ $inputClass }}" name="youtube_url" value="{{ old('youtube_url',$video->url) }}" required></label>
     <label>Published on<input class="{{ $inputClass }}" type="date" name="published_on" value="{{ old('published_on', $video->published_on?->toDateString()) }}"><span class="mt-1 block text-sm text-slate-400">The date the video went up on YouTube. Leave blank to show the date it was added here.</span></label>
     <label>Description<textarea class="{{ $inputClass }}" name="description" required>{{ old('description',$video->description) }}</textarea></label>

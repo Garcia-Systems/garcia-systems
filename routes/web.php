@@ -46,6 +46,10 @@ Route::permanentRedirect('/services', '/');
 Route::get('/articles', [ArticleController::class,'index'])->name('articles.index');
 Route::get('/articles/{article:slug}', [ArticleController::class,'show'])->name('articles.show');
 Route::get('/videos', [PageController::class,'videos'])->name('videos');
+// The three video series (config/garcia.php 'video_series'); the route name is the series slug.
+Route::get('/laravel-updates', [PageController::class, 'videoSeries'])->name('laravel-updates');
+Route::get('/the-batch', [PageController::class, 'videoSeries'])->name('the-batch');
+Route::get('/weekly-updates', [PageController::class, 'videoSeries'])->name('weekly-updates');
 Route::permanentRedirect('/tools', '/');
 Route::get('/opportunity-atlas', [PageController::class,'atlas'])->name('atlas');
 Route::get('/opportunity-atlas/industries/{industry:slug}', [AtlasDetailController::class, 'industry'])->name('atlas.industries.show');

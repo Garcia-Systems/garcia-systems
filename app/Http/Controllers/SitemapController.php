@@ -23,6 +23,10 @@ class SitemapController extends Controller
             ['loc' => route('about'), 'lastmod' => null],
             ['loc' => route('articles.index'), 'lastmod' => $latestArticle],
             ['loc' => route('videos'), 'lastmod' => $latestVideo],
+            ...collect(config('garcia.video_series', []))->keys()->map(fn (string $slug) => [
+                'loc' => route($slug),
+                'lastmod' => Video::published()->inSeries($slug)->max('updated_at'),
+            ])->all(),
             ['loc' => route('contact'), 'lastmod' => null],
         ]);
 
