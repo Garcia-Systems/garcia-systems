@@ -46,7 +46,8 @@ class Lead extends Model
         $lead->fill([
             'name' => $submission->name,
             'email' => mb_strtolower($submission->email),
-            'company' => $submission->company,
+            // The contact form no longer asks for a company; keep one the lead already has.
+            'company' => $submission->company ?: $lead->company,
             'source' => 'contact_form',
             'status' => 'new',
             'latest_activity_at' => $submission->created_at ?? now(),

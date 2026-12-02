@@ -1,6 +1,6 @@
 @php
-    // The three video series (config/garcia.php), then Articles and About. Home is the logo;
-    // All videos and Contact are in the footer. The flagged pages are off in production.
+    // The three video series (config/garcia.php), then Articles, About and Contact. Home is the
+    // logo; All videos is in the footer. The flagged pages are off in production.
     $navItems = [
         ...collect(config('garcia.video_series', []))->map(fn ($series, $slug) => ['label' => $series['title'], 'route' => $slug, 'patterns' => [$slug]])->values()->all(),
         ['label' => 'Articles', 'route' => 'articles.index', 'patterns' => ['articles*']],
@@ -8,6 +8,7 @@
         ...(config('garcia.features.opportunity_atlas') ? [['label' => 'Atlas', 'route' => 'atlas', 'patterns' => ['atlas*']]] : []),
         ...(config('garcia.features.ai_assessment') ? [['label' => 'Assessment', 'route' => 'assessment', 'patterns' => ['assessment*']]] : []),
         ...(config('garcia.services_enabled') ? [['label' => 'Work with me', 'route' => 'work-with-me', 'patterns' => ['work-with-me']]] : []),
+        ['label' => 'Contact', 'route' => 'contact', 'patterns' => ['contact']],
     ];
 
     if (auth()->check()) {

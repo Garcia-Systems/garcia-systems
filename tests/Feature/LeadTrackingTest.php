@@ -36,13 +36,17 @@ class LeadTrackingTest extends TestCase
 
     public function test_contact_form_creates_and_updates_lead(): void
     {
-        $this->post('/contact', ['name' => 'Avery Garcia', 'email' => 'avery@example.com', 'company' => 'First Co', 'message' => 'Hello there', 'cf-turnstile-response' => 'test-token']);
-        $this->assertDatabaseHas('leads', ['email' => 'avery@example.com', 'name' => 'Avery Garcia', 'company' => 'First Co', 'source' => 'contact_form', 'status' => 'new']);
+        $this->post('/contact', ['name' => 'Avery Garcia', 'email' => 'avery@example.com', 'subject' => 'First subject', 'message' => 'Hello there', 'cf-turnstile-response' => 'test-token']);
+        $this->assertDatabaseHas('leads', ['email' => 'avery@example.com', 'name' => 'Avery Garcia', 'company' => null, 'source' => 'contact_form', 'status' => 'new']);
         $this->assertSame(Lead::first()->id, ContactSubmission::first()->lead_id);
 
-        $this->post('/contact', ['name' => 'Avery Updated', 'email' => 'avery@example.com', 'company' => 'Second Co', 'message' => 'Hello again', 'cf-turnstile-response' => 'test-token']);
+        // A company recorded before the form stopped asking for one is kept.
+        Lead::first()->update(['company' => 'First Co']);
+
+        $this->post('/contact', ['name' => 'Avery Updated', 'email' => 'avery@example.com', 'subject' => 'Second subject', 'message' => 'Hello again', 'cf-turnstile-response' => 'test-token']);
         $this->assertDatabaseCount('leads', 1);
-        $this->assertDatabaseHas('leads', ['email' => 'avery@example.com', 'name' => 'Avery Updated', 'company' => 'Second Co']);
+        $this->assertDatabaseHas('leads', ['email' => 'avery@example.com', 'name' => 'Avery Updated', 'company' => 'First Co']);
+        $this->assertSame(['First subject', 'Second subject'], ContactSubmission::orderBy('id')->pluck('subject')->all());
     }
 
     public function test_assessment_creates_and_updates_lead_without_resetting_later_status(): void
@@ -77,7 +81,7 @@ class LeadTrackingTest extends TestCase
         $this->post('/contact', [
             'name' => 'Notify Lead',
             'email' => 'notify@example.com',
-            'company' => 'Notify Co',
+            'subject' => 'Notify subject',
             'message' => 'Please follow up.',
             'cf-turnstile-response' => 'test-token',
         ])->assertSessionHas('status');
@@ -90,7 +94,6 @@ class LeadTrackingTest extends TestCase
         $this->assertDatabaseHas('leads', [
             'email' => 'notify@example.com',
             'name' => 'Notify Lead',
-            'company' => 'Notify Co',
             'source' => 'contact_form',
             'status' => 'new',
         ]);
@@ -124,6 +127,7 @@ class LeadTrackingTest extends TestCase
         $this->assertSame('notify@example.com', data_get($internalMail->replyTo, '0.0'));
         $this->assertSame('Notify Lead', data_get($internalMail->replyTo, '0.1'));
         $this->assertStringContainsString('Lead ID', $internalHtml);
+        $this->assertStringContainsString('Notify subject', $internalHtml);
         $this->assertStringContainsString((string) $lead->id, $internalHtml);
         $this->assertStringContainsString($adminUrl, $internalHtml);
 
@@ -161,7 +165,7 @@ class LeadTrackingTest extends TestCase
         $this->assertStringNotContainsString('private-notifications@example.test', data_get($visitorMail->replyTo, '0.0', ''));
         $this->assertStringNotContainsString('private-notifications@example.test', data_get($visitorMail->replyTo, '0.1', ''));
         $this->assertStringNotContainsString('private-notifications@example.test', $visitorHtml);
-        $this->assertStringContainsString('Notify Co', $visitorHtml);
+        $this->assertStringContainsString('Notify subject', $visitorHtml);
         $this->assertStringNotContainsString('Service interest', $visitorHtml);
         $this->assertStringContainsString('Please follow up.', $visitorHtml);
         $this->assertStringNotContainsString('Lead ID', $visitorHtml);

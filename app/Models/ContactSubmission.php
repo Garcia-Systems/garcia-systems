@@ -12,11 +12,11 @@ class ContactSubmission extends Model
     protected $fillable = [
         'name',
         'email',
+        'subject',
         'company',
         'service_interest',
         'message',
         'lead_id',
-
     ];
 
     public function lead()

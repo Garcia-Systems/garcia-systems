@@ -108,10 +108,10 @@ class VideoSeriesTest extends TestCase
 
     public function test_main_navigation_lists_the_sections_in_order(): void
     {
-        $expected = ['Laravel Updates', 'The Batch', 'Weekly Updates', 'Articles', 'About'];
-        $hrefs = [url('laravel-updates'), url('the-batch'), url('weekly-updates'), route('articles.index'), route('about')];
+        $expected = ['Laravel Updates', 'The Batch', 'Weekly Updates', 'Articles', 'About', 'Contact'];
+        $hrefs = [url('laravel-updates'), url('the-batch'), url('weekly-updates'), route('articles.index'), route('about'), route('contact')];
 
-        foreach (['/', '/the-batch', '/about'] as $path) {
+        foreach (['/', '/the-batch', '/about', '/contact'] as $path) {
             $html = $this->get($path)->assertOk()->getContent();
 
             foreach (['<div class="hidden items-center gap-1 lg:flex">', 'aria-label="Mobile primary navigation"'] as $marker) {

@@ -53,9 +53,9 @@
                 <input class="rounded bg-white/10 p-3 @error('email') ring-2 ring-rose-400 @enderror" name="email" type="email" placeholder="Email" value="{{ old('email') }}" required>
                 @error('email')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
             </label>
-            <label class="grid gap-2">Company (optional)
-                <input class="rounded bg-white/10 p-3 @error('company') ring-2 ring-rose-400 @enderror" name="company" placeholder="Company" value="{{ old('company') }}">
-                @error('company')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
+            <label class="grid gap-2">Subject (optional)
+                <input class="rounded bg-white/10 p-3 @error('subject') ring-2 ring-rose-400 @enderror" name="subject" placeholder="Subject" value="{{ old('subject') }}">
+                @error('subject')<span class="text-sm text-rose-300">{{ $message }}</span>@enderror
             </label>
             <label class="grid gap-2">Message
                 <textarea class="rounded bg-white/10 p-3 @error('message') ring-2 ring-rose-400 @enderror" name="message" rows="6" placeholder="What would you like to talk about?" required>{{ old('message', $requestedService ? "I'd like to request: {$requestedService['name']} ({$requestedService['price']}).\n\n" : '') }}</textarea>
@@ -72,6 +72,7 @@
                 </div>
             @endif
             <button class="rounded bg-cyan-400 px-5 py-3 font-semibold text-slate-950">Send message</button>
+            <p class="text-sm text-slate-400">Your message is stored so it can be answered.</p>
         </form>
     </section>
 

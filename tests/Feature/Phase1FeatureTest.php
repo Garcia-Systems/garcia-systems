@@ -398,7 +398,7 @@ class Phase1FeatureTest extends TestCase
         $payload = [
             'name' => 'Avery Garcia',
             'email' => 'avery@example.com',
-            'company' => 'Garcia Demo Co',
+            'subject' => 'Intake question',
             'message' => 'We want to reduce manual intake and status chasing.',
             'cf-turnstile-response' => 'test-token',
         ];

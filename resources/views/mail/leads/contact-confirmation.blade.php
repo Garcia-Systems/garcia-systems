@@ -23,7 +23,7 @@
 
                             <h2 style="margin:0 0 12px;font-size:18px;">Your submission summary</h2>
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
-                                <tr><td style="padding:10px 0;color:#64748b;width:38%;vertical-align:top;">Company</td><td style="padding:10px 0;">{{ $submission->company ?: 'Not provided' }}</td></tr>
+                                <tr><td style="padding:10px 0;color:#64748b;width:38%;vertical-align:top;">Subject</td><td style="padding:10px 0;">{{ $submission->subject ?: 'Not provided' }}</td></tr>
                             </table>
 
                             <div style="margin:20px 0 0;padding:18px;border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;">
