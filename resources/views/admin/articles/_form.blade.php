@@ -11,6 +11,7 @@
     <label>Excerpt<textarea class="{{ $inputClass }}" name="excerpt" required>{{ old('excerpt',$article->excerpt) }}</textarea></label>
     <label>Body<textarea class="{{ $inputClass }} min-h-64" name="body">{{ old('body',$article->body) }}</textarea><span class="mt-1 block text-sm text-slate-300">Optional for external Substack article previews.</span></label>
     <label>Substack article URL (optional)<input class="{{ $inputClass }}" name="external_url" value="{{ old('external_url',$article->external_url) }}" placeholder="https://garciasystems.substack.com/p/example"><span class="mt-1 block text-sm text-slate-300">Paste an HTTPS Substack article URL. Garcia Systems will show a preview card instead of an embed.</span></label>
+    <label>Published date<input class="{{ $inputClass }}" type="date" name="published_on" value="{{ old('published_on', $article->published_at?->toDateString()) }}"><span class="mt-1 block text-sm text-slate-300">The date shown on the article and used to order the Articles page. Leave blank to use today's date when the article is first published. A future date hides the article until then.</span></label>
     <label><input type="checkbox" name="is_published" value="1" @checked(old('is_published',$article->is_published))> Published</label>
     <button class="rounded bg-cyan-400 px-4 py-2 font-bold text-slate-950">Save article</button>
 </div>

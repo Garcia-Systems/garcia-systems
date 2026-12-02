@@ -10,6 +10,7 @@ use App\Support\SubstackMetadataFetcher;
 use App\Support\SubstackUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -50,7 +51,8 @@ class ArticleController extends Controller
         $data['slug'] = $this->slug($data['slug'] ?? null, $data['title']);
         $data['is_published'] = $request->boolean('is_published');
         $data = $this->prepareExternalArticleData($data);
-        $data['published_at'] = $data['is_published'] ? now() : null;
+        $data['published_at'] = $this->publishedAt($data, null);
+        unset($data['published_on']);
         $tagIds = $data['tag_ids'] ?? [];
         unset($data['tag_ids']);
         $article = Article::create($data);
@@ -70,7 +72,8 @@ class ArticleController extends Controller
         $data['slug'] = $this->slug($data['slug'] ?? null, $data['title']);
         $data['is_published'] = $request->boolean('is_published');
         $data = $this->prepareExternalArticleData($data, $article);
-        $data['published_at'] = $data['is_published'] ? ($article->published_at ?? now()) : null;
+        $data['published_at'] = $this->publishedAt($data, $article);
+        unset($data['published_on']);
         $tagIds = $data['tag_ids'] ?? [];
         unset($data['tag_ids']);
         $article->update($data);
@@ -80,7 +83,8 @@ class ArticleController extends Controller
 
     public function togglePublish(Article $article): RedirectResponse
     {
-        $article->update(['is_published' => ! $article->is_published, 'published_at' => $article->is_published ? null : now()]);
+        // Unpublishing keeps the date, so publishing again does not move the article to the top.
+        $article->update(['is_published' => ! $article->is_published, 'published_at' => $article->published_at ?? now()]);
         return back()->with('status', 'Article publication status updated.');
     }
 
@@ -114,7 +118,25 @@ class ArticleController extends Controller
             'body' => ['nullable', 'string'],
             'external_url' => ['nullable', 'url', 'max:2048', function ($attribute, $value, $fail) { if (filled($value) && ! SubstackUrl::isAllowed($value)) $fail('Enter an HTTPS Substack URL.'); }],
             'is_published' => ['nullable', 'boolean'],
+            'published_on' => ['nullable', 'date_format:Y-m-d'],
         ]);
+    }
+
+    /**
+     * The published date: the one entered, else the one the article already has, else now when
+     * it is published. An unchanged date keeps its time of day; a new one starts at midnight.
+     * The date is kept while an article is unpublished.
+     */
+    private function publishedAt(array $data, ?Article $article): ?Carbon
+    {
+        $current = $article?->published_at;
+        $entered = $data['published_on'] ?? null;
+
+        if (filled($entered)) {
+            return $current?->toDateString() === $entered ? $current : Carbon::createFromFormat('Y-m-d', $entered)->startOfDay();
+        }
+
+        return $data['is_published'] ? ($current ?? now()) : $current;
     }
 
     private function prepareExternalArticleData(array $data, ?Article $article = null): array
