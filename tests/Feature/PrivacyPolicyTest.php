@@ -16,7 +16,7 @@ class PrivacyPolicyTest extends TestCase
             ->assertSee('<title>Privacy policy | Garcia Systems</title>', false)
             ->assertSee('<link rel="canonical" href="'.route('privacy').'">', false)
             ->assertSee('Privacy policy</h1>', false)
-            ->assertSeeText('Effective December 1, 2026')
+            ->assertSeeText('Effective December 2, 2026')
             ->assertSeeText('garciasystems.org is run by Garcia Systems LLC, Williamsburg, Virginia, USA.')
             ->assertSeeInOrder([
                 '<h2>What the site collects</h2>',
@@ -32,7 +32,10 @@ class PrivacyPolicyTest extends TestCase
             ->assertSeeText('Cloudflare')
             ->assertSeeText('YouTube (Google)')
             ->assertSeeText('Substack')
-            ->assertSeeText('Laravel Cloud')
+            ->assertSeeText('Laravel Cloud hosts the site and its database in its US East (Virginia) region, so the data is stored in the United States.')
+            ->assertSeeText('Google Workspace (Gmail) sends the two emails described above.')
+            ->assertDontSeeText('Resend')
+            ->assertDontSeeText('An email delivery service')
             ->assertSeeText('There are no visitor accounts')
             ->assertSeeText('does not use advertising trackers or analytics tools')
             ->assertSeeText('To have a message deleted');

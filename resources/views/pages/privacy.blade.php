@@ -5,7 +5,7 @@
 <x-layouts.app title="Privacy policy" page-description="What garciasystems.org collects, why, who helps process it, the cookies it sets, how long data is kept, and how to ask for a message to be deleted.">
     <section class="mx-auto max-w-3xl px-6 py-16">
         <h1 class="text-4xl font-bold text-white md:text-6xl">Privacy policy</h1>
-        <p class="mt-6 text-sm text-slate-400">Effective December 1, 2026</p>
+        <p class="mt-6 text-sm text-slate-400">Effective December 2, 2026</p>
 
         <div class="gs-about-body">
             <p>garciasystems.org is run by Garcia Systems LLC, Williamsburg, Virginia, USA. I'm David Garcia, and I'm the only person behind it. This policy explains what the site collects, why, and your choices. Questions: write to me through the <a href="{{ route('contact') }}">contact page</a>.</p>
@@ -29,9 +29,9 @@
 
             <h2>Services that process data for the site</h2>
             <ul>
-                <li><strong>Laravel Cloud</strong> hosts the site and its database.</li>
+                <li><strong>Laravel Cloud</strong> hosts the site and its database in its US East (Virginia) region, so the data is stored in the United States.</li>
                 <li><strong>Cloudflare</strong> delivers the pages, protects the site from attacks, and runs the Turnstile check on the contact form.</li>
-                <li><strong>An email delivery service</strong> sends the two emails described above.</li>
+                <li><strong>Google Workspace</strong> (Gmail) sends the two emails described above.</li>
                 <li><strong>YouTube (Google)</strong> plays the embedded videos. The site uses YouTube's privacy-enhanced mode, so YouTube sets cookies only when you press play. Loading a page with videos still connects your browser to YouTube.</li>
                 <li><strong>Substack</strong> hosts some of my articles. Their preview images load from Substack's servers, and following a link to one of those articles takes you to Substack, under Substack's privacy policy.</li>
             </ul>
