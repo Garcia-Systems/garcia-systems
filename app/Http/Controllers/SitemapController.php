@@ -28,6 +28,7 @@ class SitemapController extends Controller
                 'lastmod' => Video::published()->inSeries($slug)->max('updated_at'),
             ])->all(),
             ['loc' => route('contact'), 'lastmod' => null],
+            ['loc' => route('privacy'), 'lastmod' => null],
         ]);
 
         if (config('garcia.services_enabled')) {

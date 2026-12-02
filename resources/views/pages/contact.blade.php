@@ -72,7 +72,7 @@
                 </div>
             @endif
             <button class="rounded bg-cyan-400 px-5 py-3 font-semibold text-slate-950">Send message</button>
-            <p class="text-sm text-slate-400">Your message is stored so it can be answered.</p>
+            <p class="text-sm text-slate-400">Your message is stored so it can be answered. See the <a class="gs-link gs-focus rounded-sm" href="{{ route('privacy') }}">privacy policy</a>.</p>
         </form>
     </section>
 

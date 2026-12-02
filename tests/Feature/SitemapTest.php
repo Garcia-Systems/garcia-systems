@@ -42,6 +42,7 @@ class SitemapTest extends TestCase
             route('the-batch'),
             route('weekly-updates'),
             route('contact'),
+            route('privacy'),
             url('/articles/published-note'),
         ], $locations);
 

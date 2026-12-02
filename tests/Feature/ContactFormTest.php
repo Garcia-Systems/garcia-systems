@@ -68,7 +68,7 @@ class ContactFormTest extends TestCase
         $response
             ->assertSee('<h1 class="text-4xl font-bold">Contact</h1>', false)
             ->assertSee('Messages come straight to me.')
-            ->assertSeeInOrder(['name="website"', 'name="name"', 'name="email"', 'name="subject"', 'name="message"', 'Send message', 'Your message is stored so it can be answered.'], false)
+            ->assertSeeInOrder(['name="website"', 'name="name"', 'name="email"', 'name="subject"', 'name="message"', 'Send message', 'Your message is stored so it can be answered. See the <a class="gs-link gs-focus rounded-sm" href="'.route('privacy').'">privacy policy</a>.'], false)
             ->assertSee('Subject (optional)');
 
         $this->assertStringNotContainsString('name="company"', $form);

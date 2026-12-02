@@ -59,6 +59,7 @@ Route::get('/opportunity-atlas/workflows/{workflow:slug}', [AtlasDetailControlle
 Route::get('/opportunity-atlas/friction-points/{frictionPoint:slug}', [AtlasDetailController::class, 'frictionPoint'])->name('atlas.friction-points.show');
 Route::get('/opportunity-atlas/solution-patterns/{solutionPattern:slug}', [AtlasDetailController::class, 'solutionPattern'])->name('atlas.solution-patterns.show');
 Route::get('/opportunity-atlas/capabilities/{capability:slug}', [AtlasDetailController::class, 'capability'])->name('atlas.capabilities.show');
+Route::view('/privacy', 'pages.privacy')->name('privacy');
 Route::get('/contact', [PageController::class,'contact'])->name('contact');
 Route::post('/contact', [PageController::class,'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
 Route::get('/ai-readiness-assessment', [PageController::class,'assessment'])->name('assessment');
