@@ -90,6 +90,64 @@ class ArticlePublishedDateTest extends TestCase
         $this->assertSame('2026-07-20 17:08:10', $article->fresh()->published_at->toDateTimeString());
     }
 
+    public function test_entering_todays_date_uses_the_current_time(): void
+    {
+        $user = User::factory()->create();
+
+        // A new article dated today in the form.
+        $this->actingAs($user)->post('/admin/articles', $this->payload(['is_published' => '1', 'published_on' => '2026-12-02']))->assertRedirect();
+        $article = Article::sole();
+        $this->assertSame('2026-12-02 15:30:00', $article->published_at->toDateTimeString());
+
+        // Saving again later the same day leaves the time alone.
+        Carbon::setTestNow('2026-12-02 18:00:00');
+        $this->actingAs($user)->put(route('admin.articles.update', $article), $this->payload(['is_published' => '1', 'published_on' => '2026-12-02']))->assertRedirect();
+        $this->assertSame('2026-12-02 15:30:00', $article->fresh()->published_at->toDateTimeString());
+
+        // An existing article moved from another date to today.
+        $moved = Article::create($this->payload(['title' => 'Moved', 'slug' => 'moved', 'is_published' => true, 'published_at' => '2026-07-20 17:08:10']));
+        $this->actingAs($user)->put(route('admin.articles.update', $moved), $this->payload(['title' => 'Moved', 'slug' => 'moved', 'is_published' => '1', 'published_on' => '2026-12-02']))->assertRedirect();
+        $this->assertSame('2026-12-02 18:00:00', $moved->fresh()->published_at->toDateTimeString());
+    }
+
+    public function test_several_articles_published_on_the_same_day_list_the_newest_first(): void
+    {
+        $user = User::factory()->create();
+
+        // Published through the admin form over one day, with and without an entered date.
+        foreach (['09:00:00' => ['First', null], '11:00:00' => ['Second', '2026-12-02'], '13:00:00' => ['Third', null], '15:00:00' => ['Fourth', '2026-12-02']] as $time => [$name, $date]) {
+            Carbon::setTestNow("2026-12-02 {$time}");
+            $this->actingAs($user)->post('/admin/articles', $this->payload(['title' => "{$name} Today", 'slug' => strtolower($name), 'is_published' => '1', 'published_on' => $date]))->assertRedirect();
+        }
+
+        Carbon::setTestNow('2026-12-02 16:00:00');
+        $order = ['Fourth Today', 'Third Today', 'Second Today', 'First Today'];
+
+        $this->get('/articles')->assertOk()->assertSeeInOrder($order);
+        $this->get('/')->assertOk()->assertSeeInOrder(array_slice($order, 0, 3));
+        $this->assertSame($order, Article::published()->newestFirst()->pluck('title')->all());
+    }
+
+    public function test_articles_with_the_same_published_time_list_the_most_recently_created_first(): void
+    {
+        // Created out of title order, so the result cannot come from sorting by name.
+        foreach (['Tie Bravo', 'Tie Delta', 'Tie Alpha', 'Tie Charlie'] as $title) {
+            Article::create(['title' => $title, 'slug' => str($title)->slug()->toString(), 'excerpt' => 'E', 'body' => 'B', 'is_published' => true, 'published_at' => '2026-12-02 00:00:00']);
+        }
+        $order = ['Tie Charlie', 'Tie Alpha', 'Tie Delta', 'Tie Bravo'];
+
+        $this->get('/articles')->assertOk()->assertSeeInOrder($order);
+        $this->get('/')->assertOk()->assertSeeInOrder(array_slice($order, 0, 3));
+        $this->get('/articles/tie-bravo')->assertOk()->assertSeeInOrder(['Tie Charlie', 'Tie Alpha', 'Tie Delta']);
+
+        $sitemap = $this->get('/sitemap.xml')->assertOk()->getContent();
+        $positions = array_map(fn ($title) => strpos($sitemap, '/articles/'.str($title)->slug()), $order);
+        $this->assertNotContains(false, $positions);
+        $sorted = $positions;
+        sort($sorted);
+        $this->assertSame($sorted, $positions);
+    }
+
     public function test_an_invalid_published_date_is_rejected(): void
     {
         $this->actingAs(User::factory()->create())

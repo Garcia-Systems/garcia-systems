@@ -12,7 +12,7 @@ class SitemapController extends Controller
     {
         $articles = Article::published()
             ->where(fn ($query) => $query->whereNull('external_url')->orWhere('external_url', ''))
-            ->latest('published_at')
+            ->newestFirst()
             ->get(['slug', 'published_at', 'updated_at']);
 
         $latestArticle = Article::published()->max('updated_at');

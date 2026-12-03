@@ -124,8 +124,9 @@ class ArticleController extends Controller
 
     /**
      * The published date: the one entered, else the one the article already has, else now when
-     * it is published. An unchanged date keeps its time of day; a new one starts at midnight.
-     * The date is kept while an article is unpublished.
+     * it is published. An unchanged date keeps its time of day. A new date of today takes the
+     * current time, so the article sorts above those already published today; any other new
+     * date starts at midnight. The date is kept while an article is unpublished.
      */
     private function publishedAt(array $data, ?Article $article): ?Carbon
     {
@@ -133,7 +134,11 @@ class ArticleController extends Controller
         $entered = $data['published_on'] ?? null;
 
         if (filled($entered)) {
-            return $current?->toDateString() === $entered ? $current : Carbon::createFromFormat('Y-m-d', $entered)->startOfDay();
+            if ($current?->toDateString() === $entered) {
+                return $current;
+            }
+
+            return $entered === now()->toDateString() ? now() : Carbon::createFromFormat('Y-m-d', $entered)->startOfDay();
         }
 
         return $data['is_published'] ? ($current ?? now()) : $current;

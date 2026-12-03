@@ -33,7 +33,7 @@ class PageController extends Controller
     public function home()
     {
         return view('pages.home', [
-            'articles' => Article::published()->latest('published_at')->take(3)->get(),
+            'articles' => Article::published()->newestFirst()->take(3)->get(),
             'videos' => Video::published()->newestFirst()->take(3)->get(),
             'atlasChains' => config('garcia.features.opportunity_atlas') ? $this->atlasChains() : collect(),
         ]);
@@ -152,7 +152,7 @@ class PageController extends Controller
             ->orderBy('name')
             ->get();
 
-        $articles = Article::published()->latest('published_at')->get();
+        $articles = Article::published()->newestFirst()->get();
         $videos = Video::published()->newestFirst()->get();
 
         return view('pages.atlas', [

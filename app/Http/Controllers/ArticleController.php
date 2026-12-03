@@ -28,7 +28,7 @@ class ArticleController extends Controller
                     $query->where('slug', $category)->orWhere('name', $category);
                 });
             })
-            ->latest('published_at');
+            ->newestFirst();
 
         $articles = $query->paginate(9)->withQueryString();
 
@@ -59,7 +59,7 @@ class ArticleController extends Controller
             ->with('category')
             ->whereKeyNot($article->id)
             ->when($article->category_id, fn ($query) => $query->where('category_id', $article->category_id))
-            ->latest('published_at')
+            ->newestFirst()
             ->take(3)
             ->get();
 
@@ -68,7 +68,7 @@ class ArticleController extends Controller
                 ->with('category')
                 ->whereKeyNot($article->id)
                 ->whereNotIn('id', $relatedArticles->pluck('id'))
-                ->latest('published_at')
+                ->newestFirst()
                 ->take(3 - $relatedArticles->count())
                 ->get();
 

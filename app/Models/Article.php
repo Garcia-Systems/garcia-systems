@@ -43,6 +43,15 @@ class Article extends Model
             ->where('published_at', '<=', now());
     }
 
+    /**
+     * Most recently published first. Articles with the same published time list the most
+     * recently created first.
+     */
+    public function scopeNewestFirst(Builder $query): Builder
+    {
+        return $query->orderByDesc('published_at')->orderByDesc('id');
+    }
+
     public function getReadingTimeAttribute(): int
     {
         $words = str_word_count(strip_tags($this->body ?? ''));

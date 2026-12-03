@@ -118,7 +118,7 @@ class AtlasDetailController extends Controller
             'frictionPoints' => $frictionPoints,
             'solutionPatterns' => $solutionPatterns,
             'capabilities' => $capabilities,
-            'articles' => Article::published()->latest('published_at')->take(6)->get(),
+            'articles' => Article::published()->newestFirst()->take(6)->get(),
             'videos' => Video::published()->newestFirst()->take(6)->get(),
         ]);
     }
