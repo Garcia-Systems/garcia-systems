@@ -133,7 +133,7 @@ return [
     */
     'where_i_am_now' => [
         ['title' => 'Machine Learning with PyTorch and Scikit-Learn', 'author' => 'Sebastian Raschka', 'status' => 'Chapter 11', 'stage' => 'scikit-learn'],
-        ['title' => 'PyTorch certification', 'author' => null, 'status' => 'Preparing', 'stage' => 'pytorch'],
-        ['title' => 'AI Agents with MCP', 'author' => 'Kyle Stratis', 'status' => 'Reading, toward an MCP certification', 'stage' => 'agents'],
+        ['title' => 'PyTorch Certified Associate (PTCA)', 'author' => 'Linux Foundation', 'status' => 'Preparing for certification', 'stage' => 'pytorch'],
+        ['title' => 'Model Context Protocol Associate (MCPA)', 'author' => 'Linux Foundation', 'status' => 'Preparing for certification; reading AI Agents with MCP by Kyle Stratis', 'stage' => 'agents'],
     ],
 ];

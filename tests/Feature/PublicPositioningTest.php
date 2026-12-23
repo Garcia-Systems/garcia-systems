@@ -60,19 +60,18 @@ class PublicPositioningTest extends TestCase
 
     public function test_where_i_am_now_list_is_driven_by_config_on_home_and_about(): void
     {
-        $study = config('garcia.where_i_am_now.0');
+        $studies = config('garcia.where_i_am_now');
 
         foreach ([route('home'), route('about')] as $url) {
-            $this->get($url)
-                ->assertOk()
-                ->assertSee($study['title'])
-                ->assertSee('('.$study['author'].')')
-                ->assertSee($study['status'])
-                ->assertSee('PyTorch certification')
-                ->assertSee('Preparing')
-                ->assertSee('AI Agents with MCP')
-                ->assertSee('(Kyle Stratis)')
-                ->assertSee('Reading, toward an MCP certification');
+            $response = $this->get($url)->assertOk();
+
+            foreach ($studies as $study) {
+                $response->assertSee($study['title'])->assertSee($study['status']);
+
+                if ($study['author'] !== null) {
+                    $response->assertSee('('.$study['author'].')');
+                }
+            }
         }
 
         config(['garcia.where_i_am_now' => [['title' => 'Edited item', 'author' => null, 'status' => 'Edited status']]]);
@@ -82,7 +81,7 @@ class PublicPositioningTest extends TestCase
                 ->assertOk()
                 ->assertSee('Edited item')
                 ->assertSee('Edited status')
-                ->assertDontSee($study['title']);
+                ->assertDontSee($studies[0]['title']);
         }
     }
 
