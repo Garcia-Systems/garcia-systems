@@ -11,6 +11,8 @@ class HeroJourneyVisualizationTest extends TestCase
 
     public function test_homepage_provides_the_progressive_learning_path_visualization(): void
     {
+        $study = config('garcia.where_i_am_now.0');
+
         $response = $this->get('/')
             ->assertOk()
             ->assertSee('data-hero-journey', false)
@@ -19,7 +21,7 @@ class HeroJourneyVisualizationTest extends TestCase
             ->assertSee('from back-end skills (PHP, SQL, Laravel) through machine learning (NumPy, scikit-learn) to PyTorch and AI agents (MCP)', false)
             ->assertSee('data-current="scikit-learn"', false)
             ->assertSee('You are here')
-            ->assertSee('scikit-learn. Python Machine Learning (Sebastian Raschka): Chapter 9.', false);
+            ->assertSee("scikit-learn. {$study['title']} ({$study['author']}): {$study['status']}.", false);
 
         foreach (['php', 'sql', 'laravel', 'numpy', 'scikit-learn', 'pytorch', 'agents'] as $step) {
             $response->assertSee('data-journey-node="'.$step.'"', false);

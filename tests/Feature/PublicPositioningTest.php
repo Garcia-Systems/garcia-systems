@@ -60,12 +60,14 @@ class PublicPositioningTest extends TestCase
 
     public function test_where_i_am_now_list_is_driven_by_config_on_home_and_about(): void
     {
+        $study = config('garcia.where_i_am_now.0');
+
         foreach ([route('home'), route('about')] as $url) {
             $this->get($url)
                 ->assertOk()
-                ->assertSee('Python Machine Learning')
-                ->assertSee('(Sebastian Raschka)')
-                ->assertSee('Chapter 9')
+                ->assertSee($study['title'])
+                ->assertSee('('.$study['author'].')')
+                ->assertSee($study['status'])
                 ->assertSee('PyTorch certification')
                 ->assertSee('Preparing')
                 ->assertSee('AI Agents with MCP')
@@ -80,7 +82,7 @@ class PublicPositioningTest extends TestCase
                 ->assertOk()
                 ->assertSee('Edited item')
                 ->assertSee('Edited status')
-                ->assertDontSee('Python Machine Learning');
+                ->assertDontSee($study['title']);
         }
     }
 
