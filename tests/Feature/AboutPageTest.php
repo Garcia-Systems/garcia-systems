@@ -34,7 +34,7 @@ class AboutPageTest extends TestCase
                 '<h2>Where it\'s heading</h2>',
                 'My goal is to sell software specifications: carefully written build documents',
                 '<h2>Where I am now</h2>',
-                'Python Machine Learning',
+                config('garcia.where_i_am_now.0.title'),
                 '<h2>What\'s next</h2>',
                 '<p class="gs-about-note">Last updated: November 2026</p>',
                 '<h2>My background</h2>',
@@ -118,7 +118,7 @@ class AboutPageTest extends TestCase
                 '<h2>New section</h2>',
                 '<li>One <strong>bold</strong> item</li>',
                 '<a rel="noopener noreferrer" target="_blank" href="https://example.com/page">Elsewhere</a>',
-                'Python Machine Learning',
+                config('garcia.where_i_am_now.0.title'),
                 '<p>After the cards.</p>',
             ], false)
             ->assertDontSee('What this site is for')
@@ -146,9 +146,9 @@ class AboutPageTest extends TestCase
             ->assertSeeInOrder([
                 '<h2>Where I am now</h2>',
                 '<ul class="grid gap-4 mt-6">',
-                'Python Machine Learning',
-                'PyTorch certification',
-                'AI Agents with MCP',
+                config('garcia.where_i_am_now.0.title'),
+                config('garcia.where_i_am_now.1.title'),
+                config('garcia.where_i_am_now.2.title'),
                 "<h2>What's next</h2>",
                 '<p>After the cards.</p>',
             ], false);
@@ -164,7 +164,7 @@ class AboutPageTest extends TestCase
         $this->get('/about')
             ->assertOk()
             ->assertDontSee(AboutPage::WHERE_I_AM_NOW_TOKEN, false)
-            ->assertSeeInOrder(['<h2>Where I am now</h2>', '<ul class="grid gap-4 mt-6">', 'Python Machine Learning', '<p>After the cards.</p>'], false);
+            ->assertSeeInOrder(['<h2>Where I am now</h2>', '<ul class="grid gap-4 mt-6">', config('garcia.where_i_am_now.0.title'), '<p>After the cards.</p>'], false);
     }
 
     public function test_seo_fields_fall_back_to_the_title_and_intro(): void
