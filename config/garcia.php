@@ -132,7 +132,7 @@ return [
     |
     */
     'where_i_am_now' => [
-        ['title' => 'Python Machine Learning', 'author' => 'Sebastian Raschka', 'status' => 'Chapter 9', 'stage' => 'scikit-learn'],
+        ['title' => 'Python Machine Learning', 'author' => 'Sebastian Raschka', 'status' => 'Chapter 11', 'stage' => 'scikit-learn'],
         ['title' => 'PyTorch certification', 'author' => null, 'status' => 'Preparing', 'stage' => 'pytorch'],
         ['title' => 'AI Agents with MCP', 'author' => 'Kyle Stratis', 'status' => 'Reading, toward an MCP certification', 'stage' => 'agents'],
     ],
