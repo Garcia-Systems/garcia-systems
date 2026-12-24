@@ -3,7 +3,7 @@
         <section>
             <h2 class="text-lg font-bold text-white">Garcia Systems</h2>
             <p class="mt-4 max-w-sm text-sm leading-6 text-slate-300">
-                Garcia Systems: a software engineer's move into AI, documented.
+                Software engineering, applied AI, and specification-driven development.
             </p>
         </section>
 

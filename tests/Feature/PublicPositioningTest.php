@@ -10,22 +10,22 @@ class PublicPositioningTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_core_pages_present_the_personal_ai_transition_positioning(): void
+    public function test_core_pages_present_the_reliable_software_positioning(): void
     {
         config(['garcia.features.opportunity_atlas' => true]);
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('From software engineering to AI engineering')
-            ->assertSee('Documenting my', false)
-            ->assertSee('move into AI', false)
-            ->assertSee("I'm David Garcia, a software engineer with more than ten years of back-end experience.", false)
+            ->assertSee('Software engineering, applied AI, and specifications')
+            ->assertSee('Building reliable software', false)
+            ->assertSee('in the age of AI', false)
+            ->assertSee('Exploring how software engineering, machine learning, and AI agents come together to design, build, and validate reliable software systems.')
+            ->assertSee('Software engineering')
+            ->assertSee('AI engineering')
+            ->assertSee('Specifications and projects')
+            ->assertSee('Technology news')
+            ->assertSee('Weekly AI and software news recaps, plus technical explainers.')
             ->assertSee("What you'll find")
-            ->assertSee('News recaps and explainers')
-            ->assertSee("Weekly AI and software news recaps, plus short explainers on what I'm studying.")
-            ->assertDontSee('Weekly tech news')
-            ->assertSee('Study notes')
-            ->assertSee('Projects')
             ->assertSee('Where I am now')
             ->assertSee('Follow along')
             ->assertSee("If you're hiring for AI engineering, I'd be glad to hear from you.", false)
@@ -39,15 +39,14 @@ class PublicPositioningTest extends TestCase
             ->assertOk()
             ->assertDontSee("It isn't a consulting firm.", false)
             ->assertDontSee("It's a website I built to document what I'm learning and building.", false)
-            ->assertSeeText('Documenting my move into AI engineering, and selling the software specifications I write along the way.')
+            ->assertSeeText('Building reliable software in the age of AI.')
             ->assertDontSeeText('a small number of projects for local businesses')
             ->assertSee('What this site is for')
+            ->assertSee('How I approach software engineering')
             ->assertSee('Where I am now')
-            ->assertSee("What's next", false)
-            ->assertSee("I'm aiming to finish both certifications this winter. This site is where I spend most of my time, so expect it to change quickly.", false)
-            ->assertDontSee('Model Context Protocol')
-            ->assertSee('Last updated: November 2026')
-            ->assertSee('My background')
+            ->assertSee('Where this site is going')
+            ->assertSee('Last updated: December 2026')
+            ->assertSee('My professional background')
             ->assertSee('Say hello')
             ->assertSee('William &amp; Mary', false)
             ->assertDontSee('independent technology consulting practice');

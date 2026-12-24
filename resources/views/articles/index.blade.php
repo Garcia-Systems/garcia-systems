@@ -1,9 +1,9 @@
 <x-layouts.app title="Articles" :canonical-url="$canonicalUrl">
     <section class="mx-auto max-w-6xl px-6 py-16">
         <div class="max-w-3xl">
-            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Study notes</p>
+            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Engineering insights</p>
             <h1 class="mt-3 text-4xl font-bold tracking-tight md:text-5xl">Articles</h1>
-            <p class="mt-5 text-lg text-slate-300">Notes on what I'm studying and building as I move from back-end development into AI engineering: machine learning, PyTorch, AI agents, and the projects along the way.</p>
+            <p class="mt-5 text-lg text-slate-300">Practical articles on software systems, machine learning, applied AI, and specification-driven development.</p>
         </div>
 
         <form method="get" action="{{ route('articles.index') }}" class="mt-10 grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-5 md:grid-cols-[1fr_220px_auto]">

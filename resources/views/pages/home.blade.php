@@ -2,9 +2,9 @@
     <section class="gs-shell gs-section relative pt-16 md:pt-24">
         <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
             <div>
-                <p class="gs-eyebrow">From software engineering to AI engineering</p>
-                <h1 class="mt-5 text-4xl font-bold leading-[1.04] tracking-[-0.045em] text-slate-50 sm:text-5xl md:text-6xl xl:text-7xl">Documenting my <span class="gs-gradient-text">move into AI</span></h1>
-                <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">I'm David Garcia, a software engineer with more than ten years of back-end experience. AI is changing what engineers do, so I'm learning to build with it, and sharing the journey here: what I study, what I build, and the news I follow each week.</p>
+                <p class="gs-eyebrow">Software engineering, applied AI, and specifications</p>
+                <h1 class="mt-5 text-4xl font-bold leading-[1.04] tracking-[-0.045em] text-slate-50 sm:text-5xl md:text-6xl xl:text-7xl">Building reliable software <span class="gs-gradient-text">in the age of AI</span></h1>
+                <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">Exploring how software engineering, machine learning, and AI agents come together to design, build, and validate reliable software systems.</p>
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <x-glow-button :href="route('articles.index')">Read the articles <span aria-hidden="true">→</span></x-glow-button>
                     <x-glow-button :href="route('videos')" variant="secondary">Watch the videos</x-glow-button>
@@ -19,10 +19,11 @@
 
     <section class="gs-shell gs-section">
         <x-section-heading title="What you'll find" />
-        <div class="mt-10 grid gap-4 md:grid-cols-3" data-reveal>
-            <x-feature-card title="News recaps and explainers" description="Weekly AI and software news recaps, plus short explainers on what I'm studying." :href="route('videos')" linkText="Watch" />
-            <x-feature-card title="Study notes" description="Articles on machine learning and AI, written as I learn." :href="route('articles.index')" linkText="Read" />
-            <x-feature-card title="Projects" description="Code I build along the way, on GitHub." href="https://github.com/Garcia-Systems" linkText="GitHub" />
+        <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-reveal>
+            <x-feature-card title="Software engineering" description="Practical approaches to architecture, databases, integration, and testing." :href="route('articles.index')" linkText="Read articles" />
+            <x-feature-card title="AI engineering" description="Machine learning, PyTorch, AI coding agents, and practical applications." :href="route('articles.index')" linkText="Read articles" />
+            <x-feature-card title="Specifications and projects" description="Executable labs, working implementations, and acceptance tests." href="https://github.com/Garcia-Systems" linkText="GitHub" />
+            <x-feature-card title="Technology news" description="Weekly AI and software news recaps, plus technical explainers." :href="route('videos')" linkText="Watch" />
         </div>
     </section>
 
@@ -53,12 +54,12 @@
         </section>
     @endif
 
-    @foreach([['Study notes','Latest articles','Notes on machine learning and AI, written as I work through the books, courses, and projects.','articles'], ['News recaps and explainers','Latest videos',"Weekly AI and software news recaps, plus short explainers on what I'm studying.",'videos']] as [$eyebrow,$heading,$description,$type])
+    @foreach([['Engineering insights','Latest articles','Practical writing on software systems, applied AI, and specification-driven development.','articles'], ['News recaps and explainers','Latest videos',"Weekly AI and software news recaps, plus short explainers on what I'm studying.",'videos']] as [$eyebrow,$heading,$description,$type])
         <section class="gs-shell py-14 md:py-20">
             <x-section-heading :eyebrow="$eyebrow" :title="$heading" :description="$description" />
             <div class="mt-8 grid gap-5 md:grid-cols-3">
                 @if($type === 'articles')
-                    @forelse($articles as $article)<x-feature-card :title="$article->title" :description="$article->excerpt" :href="route('articles.show',$article)" linkText="Read" />@empty<x-card><h3 class="text-xl font-semibold">No articles yet.</h3><p class="mt-2 text-slate-300">Study notes will appear here as I write them.</p></x-card>@endforelse
+                    @forelse($articles as $article)<x-feature-card :title="$article->title" :description="$article->excerpt" :href="route('articles.show',$article)" linkText="Read" />@empty<x-card><h3 class="text-xl font-semibold">No articles yet.</h3><p class="mt-2 text-slate-300">Engineering articles will appear here as I publish them.</p></x-card>@endforelse
                 @else
                     @forelse($videos as $video)<x-card><p class="gs-eyebrow">Video · <time datetime="{{ $video->display_date->toDateString() }}">{{ $video->display_date->format('M j, Y') }}</time></p><h3 class="mt-3 text-xl font-semibold">{{ $video->title }}</h3><p class="mt-2 text-slate-300">{{ $video->description }}</p><a class="gs-link gs-focus mt-5 inline-block rounded-sm" href="{{ $video->url }}">Watch <span aria-hidden="true">→</span></a></x-card>@empty<x-card><h3 class="text-xl font-semibold">No videos yet.</h3><p class="mt-2 text-slate-300">Videos will appear here as I publish them.</p></x-card>@endforelse
                 @endif

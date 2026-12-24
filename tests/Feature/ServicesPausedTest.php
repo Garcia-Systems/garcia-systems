@@ -82,7 +82,7 @@ class ServicesPausedTest extends TestCase
     {
         $this->get('/about')
             ->assertOk()
-            ->assertSeeText('Documenting my move into AI engineering, and selling the software specifications I write along the way.')
+            ->assertSeeText('Building reliable software in the age of AI.')
             ->assertDontSeeText('where I share my interest in software engineering')
             ->assertDontSeeText('a small number of projects for local businesses');
     }

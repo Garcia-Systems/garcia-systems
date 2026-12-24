@@ -11,41 +11,50 @@ class AboutPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const INTRO = 'Documenting my move into AI engineering, and selling the software specifications I write along the way.';
+    private const INTRO = 'Building reliable software in the age of AI.';
+
+    private const DESCRIPTION = 'Garcia Systems explores reliable software engineering, applied AI, machine learning, and specification-driven development through articles and projects by David Garcia.';
 
     public function test_about_renders_the_seeded_record(): void
     {
         $this->assertSame(1, AboutPage::count());
+        $this->assertSame(self::DESCRIPTION, AboutPage::current()->seo_description);
 
         $response = $this->get('/about')->assertOk();
 
         $response
             ->assertSee('<title>About | Garcia Systems</title>', false)
-            ->assertSee('<meta name="description" content="Garcia Systems is where David Garcia, a software engineer in Williamsburg, Virginia, documents the move from back-end development into AI engineering.">', false)
+            ->assertSee('<meta name="description" content="'.str(self::DESCRIPTION)->squish()->limit(160, '')->toString().'">', false)
             ->assertSee('<h1 class="text-4xl font-bold text-white md:text-6xl">About</h1>', false)
             ->assertSee('<p class="mt-6 text-lg text-slate-300">'.self::INTRO.'</p>', false)
             ->assertDontSeeText('Garcia Systems is where I document my move into AI engineering.')
             ->assertSeeInOrder([
-                'That interest has changed a lot with AI.',
+                'Garcia Systems explores how software engineering and artificial intelligence',
                 '<h2>What this site is for</h2>',
-                '<strong>Documenting the transition:</strong> articles on what I\'m studying and building',
-                '<strong>Weekly tech news:</strong>',
-                '<strong>A record of the work:</strong>',
-                '<h2>Where it\'s heading</h2>',
-                'My goal is to sell software specifications: carefully written build documents',
+                '<strong>Software engineering:</strong>',
+                '<strong>Applied AI:</strong>',
+                '<strong>Specifications and projects:</strong>',
+                '<strong>Technology news:</strong>',
+                '<h2>My professional background</h2>',
+                'Net eSolutions',
+                'World of Books',
+                '<h2>My academic background</h2>',
+                '<h3>Education</h3>',
+                '<strong>BA in Public Policy, minor in Computer Science</strong> — William &amp; Mary',
+                '<h2>How I approach software engineering</h2>',
+                'inventory ledger',
+                '<h2>Applied AI and lifelong learning</h2>',
+                'Mercor',
                 '<h2>Where I am now</h2>',
                 config('garcia.where_i_am_now.0.title'),
-                '<h2>What\'s next</h2>',
-                '<p class="gs-about-note">Last updated: November 2026</p>',
-                '<h2>My background</h2>',
-                'eCommerce and fulfillment integrations at SellBackYourBook and World of Books',
-                '<h2>Education</h2>',
-                '<strong>BA in Public Policy</strong>, minor in Computer Science — William &amp; Mary',
+                '<h2>Where this site is going</h2>',
+                'My long-term goal is to develop and sell software specifications',
                 '<h2>Outside of software</h2>',
-                'I\'m working toward selling my own piano arrangements, and the articles there build toward that goal.',
+                'sharing my own American perspective on culture, faith, and music',
                 '<h2>Say hello</h2>',
-                'And if you\'re hiring for AI engineering, I\'d be glad to hear from you.',
+                'employment opportunities in back-end engineering, AI engineering and systems integration',
                 'LinkedIn',
+                'Last updated: December 2026',
             ], false);
     }
 
@@ -54,10 +63,11 @@ class AboutPageTest extends TestCase
         $main = str($this->get('/about')->assertOk()->getContent())->between('<main', '</main>')->toString();
 
         // Links to other sites open in a new tab; the contact link stays in the same tab.
-        foreach (['https://www.youtube.com/@GarciaSystems', 'https://dalgarsom.com', 'https://www.linkedin.com/in/netdavid/', 'https://github.com/Garcia-Systems'] as $url) {
+        foreach (['https://www.youtube.com/@GarciaSystems', 'https://dalgarsom.com/', 'https://www.linkedin.com/in/netdavid/', 'https://github.com/Garcia-Systems'] as $url) {
             $this->assertMatchesRegularExpression('/<a rel="noopener noreferrer" target="_blank" href="'.preg_quote($url, '/').'">/', $main);
         }
         $this->assertStringContainsString('<a href="/contact">contact page</a>', $main);
+        $this->assertStringContainsString('href="/files/david-garcia-resume.pdf"', $main);
 
         $this->assertStringContainsString('<ul class="grid gap-4 mt-6">', $main);
         $this->assertStringNotContainsString(AboutPage::WHERE_I_AM_NOW_TOKEN, $main);

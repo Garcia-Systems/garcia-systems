@@ -176,7 +176,7 @@ class PublicArticlesExperienceTest extends TestCase
             ->assertSee('By David Garcia')
             ->assertSee('min read')
             ->assertSee('Follow along')
-            ->assertSee("I'm documenting my move into AI engineering and the software specifications I write along the way.", false)
+            ->assertSee("I share practical insights on reliable software, applied AI, and specification-driven development.", false)
             ->assertSee('<a class="rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950" href="'.route('weekly-updates').'">Watch the weekly updates</a>', false)
             ->assertSee('href="'.route('contact').'">Contact</a>', false)
             ->assertDontSee('Need help implementing ideas like these?')
