@@ -1,6 +1,6 @@
-# Garcia Systems — From software engineering to AI engineering
+# Garcia Systems — Building reliable software in the age of AI
 
-Garcia Systems is David Garcia's personal site and a record of moving from more than ten years of back-end engineering (PHP, Laravel, SQL) into AI engineering: machine learning, PyTorch, and AI agents. It holds study notes, weekly AI and software news recaps, short explainers on what I'm studying, and the projects built along the way. It is not a consulting firm.
+Garcia Systems is David Garcia's engineering publication exploring reliable software engineering, applied AI, and specification-driven development. It builds on more than ten years of back-end engineering experience (PHP, Laravel, SQL) and continued study of machine learning, PyTorch, and AI agents. It publishes practical articles, executable experiments, technical explainers, projects, and weekly technology news. Validated software specifications are a longer-term goal; it is not a consulting firm.
 
 ## Links
 

@@ -38,14 +38,15 @@ class Phase1FeatureTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('From software engineering to AI engineering')
-            ->assertSee('Documenting my', false)
-            ->assertSee("AI is changing what engineers do, so I'm learning to build with it, and sharing the journey here: what I study, what I build, and the news I follow each week.", false)
-            ->assertSee('News recaps and explainers')
-            ->assertSee("Weekly AI and software news recaps, plus short explainers on what I'm studying.")
-            ->assertDontSee('Weekly tech news')
-            ->assertSee('Study notes')
-            ->assertSee('Projects');
+            ->assertSee('Software engineering, applied AI, and specifications')
+            ->assertSee('Building reliable software', false)
+            ->assertSee('in the age of AI', false)
+            ->assertSee('Exploring how software engineering, machine learning, and AI agents come together to design, build, and validate reliable software systems.')
+            ->assertSee('Software engineering')
+            ->assertSee('AI engineering')
+            ->assertSee('Specifications and projects')
+            ->assertSee('Technology news')
+            ->assertSee('Weekly AI and software news recaps, plus technical explainers.');
     }
 
 
@@ -54,26 +55,20 @@ class Phase1FeatureTest extends TestCase
     {
         $this->get('/about')
             ->assertOk()
-            ->assertSee('Documenting my move into AI engineering, and selling the software specifications I write along the way.')
-            ->assertSee("I've spent more than ten years as a back-end engineer working with PHP, Laravel and SQL. I've built clinical-research information systems for NIH contractors, strategic-planning and HR reporting for the Pan American Health Organization, and eCommerce and fulfillment integrations at SellBackYourBook and World of Books. Most recently, I designed benchmark tasks to evaluate AI coding agents. Across all of it, the work has been the same: turning complex relational data into systems people can rely on.", false)
-            ->assertSeeInOrder(['My background', 'Education', 'Outside of software', 'Say hello'])
-            ->assertDontSeeText('I have a BA in Public Policy')
-            ->assertSeeTextInOrder([
-                'My background',
-                "turning complex relational data into systems people can rely on. I'm bilingual in English and Spanish.",
-                'Education',
-                'MS in Computer Science, Christopher Newport University',
-                'BA in Public Policy, minor in Computer Science — William & Mary',
-                "Accepted to William & Mary's MS in Business Analytics program, with a scholarship",
-                'Outside of software',
-            ])
-            ->assertSee('I also run <a rel="noopener noreferrer" target="_blank" href="https://dalgarsom.com">dalgarsom.com</a>, a companion to my YouTube channel where I post the Sunday lectionary readings, piano performances of public-domain hymns, and Come, Follow Me lessons. It\'s the same idea in music: I\'m working toward selling my own piano arrangements, and the articles there build toward that goal.', false)
-            ->assertSeeInOrder(['What this site is for', "Where it's heading", 'Where I am now'], false)
-            ->assertSee("My goal is to sell software specifications: carefully written build documents you can hand to an AI coding agent to produce working software, the way a pianist uses sheet music to give a performance. I build each one myself first, show the working result, and include acceptance tests so you can confirm your version works. The articles here are steps toward that goal: how I write specifications, what I learn building from them, and the specifications themselves as they're ready.", false)
-            ->assertSee("And if you're hiring for AI engineering, I'd be glad to hear from you.", false)
-            ->assertSee('Documenting the transition:')
-            ->assertSee('A record of the work:')
-            ->assertSee('href="'.route('contact').'"', false);
+            ->assertSee('Building reliable software in the age of AI.')
+            ->assertSee('Net eSolutions')
+            ->assertSee('Social &amp; Scientific Systems', false)
+            ->assertSee('Indigo IT')
+            ->assertSee('SellBackYourBook')
+            ->assertSee('World of Books')
+            ->assertSeeInOrder(['My professional background', 'My academic background', 'Education', 'How I approach software engineering', 'Outside of software', 'Say hello'])
+            ->assertSee('inventory ledger')
+            ->assertSee('acceptance tests')
+            ->assertSee('https://dalgarsom.com/', false)
+            ->assertSee('sharing my own American perspective on culture, faith, and music')
+            ->assertSeeInOrder(['What this site is for', 'Where I am now', 'Where this site is going'], false)
+            ->assertSee('My long-term goal is to develop and sell software specifications')
+            ->assertSee('href="/contact"', false);
     }
 
     public function test_tools_url_permanently_redirects_to_the_homepage(): void

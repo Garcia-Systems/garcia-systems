@@ -74,7 +74,7 @@
             <div>
                 <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Next step</p>
                 <h2 class="mt-3 text-3xl font-bold">Follow along</h2>
-                <p class="mt-3 max-w-2xl text-slate-300">I'm documenting my move into AI engineering and the software specifications I write along the way. If you're hiring, or want to talk about an article, I'd be glad to hear from you.</p>
+                <p class="mt-3 max-w-2xl text-slate-300">I share practical insights on reliable software, applied AI, and specification-driven development. If you're hiring, or want to talk about an article, I'd be glad to hear from you.</p>
             </div>
             <div class="mt-6 flex flex-wrap gap-3 md:mt-0 md:justify-end">
                 <a class="rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950" href="{{ route('weekly-updates') }}">Watch the weekly updates</a>

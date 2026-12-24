@@ -60,7 +60,7 @@ class PublicNavigationExperienceTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Garcia Systems')
-            ->assertSee("Garcia Systems: a software engineer's move into AI, documented.", false)
+            ->assertSee("Software engineering, applied AI, and specification-driven development.", false)
             ->assertSee('Footer navigation')
             ->assertDontSee('Footer services navigation')
             ->assertDontSee('Consulting services')
@@ -90,7 +90,7 @@ class PublicNavigationExperienceTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('From software engineering to AI engineering')
+            ->assertSee('Building reliable software')
             ->assertSee('Read the articles')
             ->assertSee('Watch the videos')
             ->assertDontSee('Explore services');
